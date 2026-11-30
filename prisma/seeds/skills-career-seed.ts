@@ -9,6 +9,10 @@ import { DEFAULT_SKILL_TOC, type SeedSkillInput } from './skills-seed';
 const JOBSTACK_REPO = 'https://github.com/thesun4sky/jobstack';
 const TECHEER_REPO = 'https://github.com/techeer-sv/Career-Skills';
 const TECHEER_SKILL_BLOB = `${TECHEER_REPO}/blob/main/skills`;
+const RESUMESKILLS_REPO = 'https://github.com/Paramchoudhary/ResumeSkills';
+const RESUMESKILLS_SKILL_BLOB = `${RESUMESKILLS_REPO}/blob/main/skills`;
+const INTERVIEW_COACH_REPO = 'https://github.com/noamseg/interview-coach-skill';
+const AWESOME_COPILOT_REPO = 'https://github.com/github/awesome-copilot';
 
 export const CAREER_SEED_SKILLS: SeedSkillInput[] = [
   {
@@ -1280,5 +1284,591 @@ triggers: ["포트폴리오 제작", "포트폴리오 만들", "포폴 제작"]
     },
     toc: DEFAULT_SKILL_TOC,
     compatibleToolSlugs: ['claude', 'gamma', 'canva-magic-studio', 'cursor'],
+  },
+  {
+    slug: 'skill-salary-negotiation-prep',
+    title: 'Salary Negotiation Prep (연봉 협상 전략 & 카운터오퍼 준비)',
+    summary:
+      '시장 연봉 조사, 총보상 계산, 카운터오퍼 메일·통화 스크립트, 상대가 거절할 때의 대안까지 오퍼 수락 전 협상을 준비하는 영문 MIT 스킬입니다.',
+    sourceUrl: RESUMESKILLS_REPO,
+    sourceName: 'Paramchoudhary',
+    domains: ['career', 'meetings-comms', 'research'],
+    aiUses: ['writing-summary', 'search-analysis'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'salary-negotiation-prep',
+    authorName: 'Paramchoudhary',
+    license: 'MIT',
+    repositoryUrl: RESUMESKILLS_REPO,
+    sourceFileUrl: `${RESUMESKILLS_SKILL_BLOB}/salary-negotiation-prep/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 시장 연봉 범위(25·50·75·90 백분위) 조사 → 총보상(기본급·보너스·지분·복리후생) 계산 → 카운터오퍼 메일·통화 스크립트 → 거절 시 대안(사이닝 보너스, 조기 연봉 리뷰, 직급, 입사일 등) 순서로 협상을 준비합니다. 원본 예시는 달러·401k 등 미국 기준이므로, 원화 연봉·성과급·퇴직금 포함 여부 같은 국내 조건을 함께 알려주세요.',
+    useCases: [
+      '처우 협의 단계에서 제시받은 원화 연봉에 근거를 갖춘 역제안을 준비할 때',
+      '"희망 연봉이 얼마인가요?", "현재 연봉을 알려주세요" 질문에 대한 답변을 미리 연습할 때',
+      '기본급 인상이 어렵다고 할 때 사이닝 보너스·직급·입사일 등 다른 협상 항목을 정리할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '얼마를 불러야 할지 근거가 없어 제시 연봉을 그대로 수락하거나 막연히 올려 달라고 한다.',
+        '기본급이 어렵다는 답을 들으면 협상이 그대로 끝난다.',
+      ],
+      afterItems: [
+        '목표 금액, 근거, 마지노선(Walk-away Point)을 정한 협상 전략 문서를 갖고 대화한다.',
+        '상황별 스크립트와 Plan B 협상 항목을 준비해 반려에 대응한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '시장 연봉 조사와 내 협상력 정리', description: '직무·지역·연차 기준 연봉 범위를 3곳 이상의 출처로 확인하고, 유리한 요소와 불리한 요소를 정리합니다.' },
+      { step: 2, title: '총보상 계산과 우선순위 결정', description: '기본급 외 보너스·지분·복리후생을 합산하고 우선순위와 마지노선을 정합니다.' },
+      { step: 3, title: '카운터오퍼 스크립트와 반려 대응 준비', description: '메일 초안·통화 대본과 거절 시 대안을 만들고, 최종 합의는 서면으로 받습니다.' },
+    ],
+    prerequisites: [
+      { name: '오퍼 조건과 본인 성과 정리', required: true, description: '제시 금액·구성 항목, 직무·연차, 협상 근거로 쓸 실제 성과가 필요합니다.' },
+      { name: '웹 검색 가능한 에이전트 (선택)', required: false, description: '검색이 안 되면 직접 조사한 연봉 자료를 붙여넣어야 합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Paramchoudhary/ResumeSkills 저장소의 skills/salary-negotiation-prep 스킬을 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (skills CLI)',
+        steps: [
+          '원본 README의 `npx skills add Paramchoudhary/ResumeSkills`는 저장소의 전체 스킬을 설치합니다. 이 스킬만 필요하면 `skills/salary-negotiation-prep` 폴더만 스킬 디렉터리에 복사합니다.',
+          '오퍼 조건을 알려주고 협상 준비를 요청합니다.',
+        ],
+        invokeExample: '제시받은 연봉 5,800만 원에 대한 카운터오퍼 전략과 메일 초안을 만들어줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '카운터오퍼 메일', prompt: '3년차 백엔드 개발자이고 계약 연봉 5,800만 원(성과급 별도)을 제안받았어. 원화·국내 시장 기준으로 협상 전략과 한국어 메일 초안을 만들어줘.' },
+      { label: '희망 연봉 질문 대비', prompt: '인사담당자가 희망 연봉과 현재 연봉을 물어볼 때의 답변 스크립트를 압박 상황까지 포함해 준비해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '연봉 협상 전략 문서', description: '시장 범위와 출처, 받은 오퍼, 역제안 항목별 근거, Plan B와 마지노선' },
+      { order: '02', title: '협상 스크립트', description: '상황에 맞춘 카운터오퍼 메일 또는 통화 대본과 확인할 질문' },
+    ],
+    postRunChecklist: [
+      'AI가 제시한 연봉 범위는 출처를 직접 열어 확인합니다.',
+      '합의한 금액·성과급·사이닝 보너스 조건이 처우 안내서나 근로계약서에 적혔는지 확인합니다.',
+    ],
+    tips: [
+      '제시액이 "총액(성과급·퇴직금 포함)"인지 "기본급"인지 먼저 확인한 뒤 숫자를 비교하세요.',
+      '타사 오퍼는 실제로 있을 때만 언급하고, 협박처럼 들리지 않게 말하세요.',
+    ],
+    cautions: '원본의 시장 데이터 출처(Levels.fyi, H1B 데이터 등)와 통계·법률 언급은 미국 중심이라 국내에 그대로 적용하면 안 됩니다. 협상 결과를 보장하지 않으며, 법적 판단은 별도로 확인하세요.',
+    faq: [
+      {
+        question: '신입도 쓸 수 있나요?',
+        answer: '쓸 수 있습니다. 다만 원본은 신입·직무 전환을 협상력이 제한될 수 있는 요소로 봅니다. 연봉 테이블이 고정된 전형이라면 협상 가능 항목부터 확인하세요.',
+      },
+    ],
+    fileStructure: ['SKILL.md'],
+    skillMdPreview: `---
+name: salary-negotiation-prep
+description: Research market rates, build negotiation strategy, and create counter-offer scripts
+---`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 협상 스크립트 연습하기',
+      description: '오퍼 조건과 직접 조사한 연봉 자료를 붙여넣고 "총보상을 계산한 뒤 역제안 근거, 메일 초안, 거절당할 때의 대안을 정리해줘"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
+  },
+  {
+    slug: 'skill-offer-comparison-analyzer',
+    title: 'Offer Comparison Analyzer (복수 오퍼 총보상·조건 비교)',
+    summary:
+      '여러 합격 오퍼의 총보상(1년차·이후)과 성장·워라밸·팀 문화·리스크를 비교표와 가중치 점수로 정리해 선택을 돕는 영문 MIT 스킬입니다.',
+    sourceUrl: RESUMESKILLS_REPO,
+    sourceName: 'Paramchoudhary',
+    domains: ['career', 'data-sheets', 'research'],
+    aiUses: ['search-analysis', 'writing-summary'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'offer-comparison-analyzer',
+    authorName: 'Paramchoudhary',
+    license: 'MIT',
+    repositoryUrl: RESUMESKILLS_REPO,
+    sourceFileUrl: `${RESUMESKILLS_SKILL_BLOB}/offer-comparison-analyzer/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 현금 보상·지분·복리후생·특전을 나눠 1년차와 이후 연간 총보상을 계산하고, 성장·워라밸·팀 문화 같은 비금전 요소에 가중치를 매겨 점수를 비교합니다. 오퍼·회사·직무의 위험 신호와 결정 전 확인할 질문도 정리합니다. 원본 항목은 401k·의료보험 등 미국 기준이므로, 국내 오퍼는 기본급·성과급·퇴직금 포함 여부·복지포인트·식대·스톡옵션 조건으로 바꿔 입력하세요.',
+    useCases: [
+      '연봉 총액은 비슷한데 기본급·성과급 구성이 다른 국내 오퍼 두세 곳을 비교할 때',
+      '대기업 오퍼와 스톡옵션을 주는 스타트업 오퍼를 리스크까지 놓고 비교할 때',
+      '연봉 외에 성장 가능성·근무 형태·통근까지 내 우선순위를 반영해 결정하고 싶을 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '계약 연봉 숫자만 비교해 성과급 지급 조건이나 퇴직금 포함 여부를 놓친다.',
+        '여러 조건이 머릿속에서 뒤섞여 감정에 따라 결정이 흔들린다.',
+      ],
+      afterItems: [
+        '1년차와 이후 총보상을 항목별로 분리해 비교한다.',
+        '내가 정한 가중치로 점수를 계산하고, 결정 전에 회사에 확인할 질문 목록을 얻는다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '오퍼 조건 입력 및 총보상 계산', description: '현금·지분·복리후생·특전을 항목별로 정리해 1년차와 이후 금액을 계산합니다.' },
+      { step: 2, title: '비금전 요소와 가중치 평가', description: '보상, 성장, 워라밸, 팀·문화, 위치 등의 비중(합계 100%)을 정하고 점수를 매깁니다.' },
+      { step: 3, title: '위험 신호 점검 및 추천 정리', description: '모호한 성과급 표현, 구두 약속 같은 위험 신호를 확인하고 핵심 차이·추천·확인 질문을 출력합니다.' },
+    ],
+    prerequisites: [
+      { name: '비교할 오퍼 조건 2건 이상', required: true, description: '처우 안내서의 구성 항목과 지급 조건을 최대한 그대로 입력해야 비교가 정확합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Paramchoudhary/ResumeSkills 저장소의 skills/offer-comparison-analyzer 스킬을 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (skills CLI)',
+        steps: [
+          '원본 README의 `npx skills add Paramchoudhary/ResumeSkills`는 저장소의 전체 스킬을 설치합니다. 이 스킬만 필요하면 `skills/offer-comparison-analyzer` 폴더만 스킬 디렉터리에 복사합니다.',
+          '비교할 오퍼 조건과 우선순위를 알려줍니다.',
+        ],
+        invokeExample: '두 회사 오퍼를 총보상과 내 우선순위 가중치로 비교해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '국내 오퍼 2건 비교', prompt: 'A사는 기본급 6,000만 원+성과급 별도, B사는 총액 6,600만 원(성과급 포함)+스톡옵션이야. 원화 기준으로 1년차와 이후 총보상을 비교하고 확인할 질문을 알려줘.' },
+      { label: '가중치 의사결정', prompt: '내 우선순위는 성장 40%, 보상 30%, 워라밸 20%, 통근 10%야. 두 오퍼의 가중 점수를 계산하고 근거를 설명해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '오퍼 비교 리포트', description: '총보상 비교표, 비금전 요소 점수, 가중치 분석, 핵심 차이와 추천' },
+      { order: '02', title: '확인 질문 및 협상 기회', description: '결정 전에 각 회사에 확인할 항목과 추가 협상 여지' },
+    ],
+    postRunChecklist: [
+      '성과급은 목표치가 아니라 지급 조건과 최근 지급 이력을 회사에 확인합니다.',
+      '스톡옵션·RSU는 가치가 0원이 될 경우의 총보상도 함께 비교합니다.',
+    ],
+    tips: [
+      '점수를 매기기 전에 가중치를 먼저 확정해야 결과에 맞춰 기준을 바꾸는 일을 줄일 수 있습니다.',
+    ],
+    cautions: '원본 계산 예시는 미국 보상 구조 기준이며 세후 실수령액을 계산해 주지 않습니다. 추천 결과는 입력한 가중치에 좌우되므로 최종 판단은 본인이 하세요.',
+    faq: [
+      {
+        question: '오퍼가 아직 하나뿐이어도 쓸 수 있나요?',
+        answer: '원본은 복수 오퍼 비교를 전제로 합니다. 현재 회사의 처우를 비교 대상으로 입력해 보는 방식으로 응용할 수 있습니다.',
+      },
+    ],
+    fileStructure: ['SKILL.md'],
+    skillMdPreview: `---
+name: offer-comparison-analyzer
+description: Compare multiple job offers side-by-side with total compensation analysis
+---`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 오퍼 비교표 만들기',
+      description: '오퍼별 조건을 붙여넣고 "1년차와 이후 총보상을 항목별 표로 만들고, 내 가중치로 비금전 요소까지 점수를 계산해줘"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
+  },
+  {
+    slug: 'skill-career-changer-translator',
+    title: 'Career Changer Translator (직무·산업 전환 경험 재서술)',
+    summary:
+      '직무·산업을 바꿀 때 전이 가능한 역량을 찾아 목표 분야의 언어로 경력을 다시 쓰고, 부족한 역량 보완 방법과 전환 이유 스토리를 정리하는 영문 MIT 스킬입니다.',
+    sourceUrl: RESUMESKILLS_REPO,
+    sourceName: 'Paramchoudhary',
+    domains: ['career', 'docs-reports'],
+    aiUses: ['writing-summary', 'search-analysis'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', '이력서점검', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'career-changer-translator',
+    authorName: 'Paramchoudhary',
+    license: 'MIT',
+    repositoryUrl: RESUMESKILLS_REPO,
+    sourceFileUrl: `${RESUMESKILLS_SKILL_BLOB}/career-changer-translator/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 리더십·소통·분석·운영 영역의 전이 가능 역량을 찾고, 기존 경력 문장을 목표 분야의 용어로 바꿔 씁니다. 부족한 역량을 메울 브리지 경험, 이력서 구성, "왜 전환하나요?"에 답할 스토리(계기→연결→준비→비전)까지 정리합니다. 원본 사례는 교사·군인·리테일 등 해외 맥락이므로 국내 목표 공고를 함께 주면 용어를 맞추기 쉽습니다.',
+    useCases: [
+      '영업·운영 경력을 살려 서비스 기획·PM 직무의 경력기술서를 새로 쓸 때',
+      '비전공·타 산업 출신이 IT 직무에 지원하며 자기소개서의 연결 고리를 만들 때',
+      '면접의 "왜 직무를 바꾸려 하나요?" 질문에 설득력 있는 답을 준비할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '이전 직무의 용어로 적힌 경력이 목표 직무와 무관해 보인다.',
+        '전환 이유를 "지금 일이 힘들어서"처럼 현재의 불만 중심으로 설명하게 된다.',
+      ],
+      afterItems: [
+        '전이 역량마다 목표 직무와의 관련성이 설명된 경력 문장을 얻는다.',
+        '부족 역량 보완 계획과 전환 스토리를 함께 준비한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '현재 경력과 목표 직무 정의', description: '현재 산업·직무·연차와 목표 산업·직무를 입력합니다.' },
+      { step: 2, title: '전이 역량 식별과 문장 번역', description: '경험을 목표 분야 용어로 다시 쓰고 무엇을 왜 바꿨는지 설명합니다.' },
+      { step: 3, title: '갭 분석과 전환 스토리 작성', description: '보완할 역량과 브리지 경험을 제안하고 전환 이유 초안과 이력서 구성을 정리합니다.' },
+    ],
+    prerequisites: [
+      { name: '기존 이력서·경력기술서와 목표 직무', required: true, description: '실제 경험이 담긴 문서와 목표 직무(가능하면 채용공고)가 필요합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Paramchoudhary/ResumeSkills 저장소의 skills/career-changer-translator 스킬을 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (skills CLI)',
+        steps: [
+          '원본 README의 `npx skills add Paramchoudhary/ResumeSkills`는 저장소의 전체 스킬을 설치합니다. 이 스킬만 필요하면 `skills/career-changer-translator` 폴더만 스킬 디렉터리에 복사합니다.',
+          '이력서와 목표 직무를 알려주고 경험 번역을 요청합니다.',
+        ],
+        invokeExample: '내 영업 경력을 서비스 기획 직무 언어로 바꿔줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '경력 문장 번역', prompt: '매장 운영 4년 경력을 이커머스 서비스 운영 직무에 맞게 다시 써줘. 내가 주지 않은 수치는 만들지 말고 빈칸으로 남겨줘.' },
+      { label: '전환 사유 스토리', prompt: '국내 면접에서 "왜 마케팅에서 데이터 분석으로 바꾸나요?"에 1분 안에 답할 수 있게 계기·연결·준비·비전 순서로 정리해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '경력 전환 번역 리포트', description: '전이 역량, 원문·수정문 비교, 용어 대응표' },
+      { order: '02', title: '갭 분석과 전환 스토리', description: '보완할 역량, 브리지 경험 제안, 전환 이유 초안, 권장 이력서 구성' },
+    ],
+    postRunChecklist: [
+      '수정된 문장의 수치·역할·범위가 실제 경험과 같은지 한 줄씩 확인합니다.',
+      '바꾼 용어를 면접에서 구체적인 사례로 설명할 수 있는지 점검합니다.',
+    ],
+    tips: [
+      '목표 직무 채용공고 2~3개를 함께 주면 실제 공고에서 쓰는 표현으로 맞추기 좋습니다.',
+    ],
+    cautions: '원본의 번역 예시에는 원문에 없던 성과 수치가 추가되어 있습니다. 그대로 따라 하지 말고 확인할 수 있는 수치만 사용하세요.',
+    faq: [
+      {
+        question: '원본이 권하는 기능 중심 이력서를 국내에서도 써야 하나요?',
+        answer: '원본은 역량별로 묶는 기능형·혼합형 구성을 권합니다. 지원처에 지정 양식이나 시간순 경력 기재 요구가 있으면 그 양식을 우선하세요.',
+      },
+    ],
+    fileStructure: ['SKILL.md'],
+    skillMdPreview: `---
+name: career-changer-translator
+description: Translate skills from one industry to another, identify transferable skills
+---`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 전환 경력 다시 쓰기',
+      description: '경력과 목표 공고를 붙여넣고 "전이 가능한 역량을 찾아 목표 직무 용어로 바꾸고, 부족한 역량과 전환 이유 초안도 정리해줘. 없는 수치는 만들지 마"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
+  },
+  {
+    slug: 'skill-linkedin-profile-optimizer',
+    title: 'LinkedIn Profile Optimizer (링크드인 프로필 검색 노출 최적화)',
+    summary:
+      '링크드인 헤드라인·About·경력·스킬 섹션을 리크루터 검색 키워드에 맞춰 다시 쓰고 실행 체크리스트를 만드는 영문 MIT 스킬입니다.',
+    sourceUrl: RESUMESKILLS_REPO,
+    sourceName: 'Paramchoudhary',
+    domains: ['career', 'content-design', 'docs-reports'],
+    aiUses: ['writing-summary'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'linkedin-profile-optimizer',
+    authorName: 'Paramchoudhary',
+    license: 'MIT',
+    repositoryUrl: RESUMESKILLS_REPO,
+    sourceFileUrl: `${RESUMESKILLS_SKILL_BLOB}/linkedin-profile-optimizer/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 이력서와 링크드인의 차이를 구분해 헤드라인, About, 경력, 스킬, 추천 섹션을 개선하고 검색 키워드 배치와 Open to Work 공개 범위 설정을 안내합니다. 국내에서는 모든 구직에 필요한 채널은 아니며, 외국계 기업 지원이나 IT 직군 헤드헌팅 제안을 받고 싶을 때 특히 활용할 만합니다.',
+    useCases: [
+      '외국계 기업 지원을 앞두고 영문 헤드라인과 About을 정비할 때',
+      'IT 직군 헤드헌터 검색에 걸리도록 기술 스택·직무 키워드를 배치할 때',
+      '국문 이력서의 경력을 링크드인 경력 섹션에 맞게 옮겨 쓸 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '헤드라인이 회사명과 직함뿐이라 어떤 역량이 있는지 드러나지 않는다.',
+        'About이 비어 있거나 이력서를 그대로 붙여넣은 상태다.',
+      ],
+      afterItems: [
+        '직무·핵심 역량·가치를 담은 헤드라인과 첫 줄이 살아 있는 About 초안을 얻는다.',
+        '섹션별 수정안과 추가할 스킬, 실행 체크리스트를 받는다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '현재 프로필 진단', description: '프로필 내용을 붙여넣어 완성도와 검색 노출 측면의 문제를 확인합니다.' },
+      { step: 2, title: '헤드라인·About·경력 재작성', description: '목표 직무 키워드를 반영해 섹션별 문구를 다시 씁니다.' },
+      { step: 3, title: '스킬·공개 설정·실행 항목 정리', description: '추가할 스킬, Open to Work 설정, 추천서·Featured 보강 체크리스트를 출력합니다.' },
+    ],
+    prerequisites: [
+      { name: '현재 프로필 텍스트 또는 이력서', required: true, description: '스킬이 링크드인에 접속해 수정하지 않으므로 내용을 직접 붙여넣고, 결과도 직접 반영해야 합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Paramchoudhary/ResumeSkills 저장소의 skills/linkedin-profile-optimizer 스킬을 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (skills CLI)',
+        steps: [
+          '원본 README의 `npx skills add Paramchoudhary/ResumeSkills`는 저장소의 전체 스킬을 설치합니다. 이 스킬만 필요하면 `skills/linkedin-profile-optimizer` 폴더만 스킬 디렉터리에 복사합니다.',
+          '프로필 텍스트와 목표 직무를 알려줍니다.',
+        ],
+        invokeExample: '내 링크드인 프로필을 백엔드 직무 검색에 맞게 최적화해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '헤드라인·About 개선', prompt: '외국계 SaaS 백엔드 직무가 목표야. 붙여넣는 국문 이력서를 바탕으로 영문 헤드라인 3안과 About 초안을 만들고 한국어로 의도를 설명해줘.' },
+      { label: '재직 중 조용한 이직 준비', prompt: '재직 중이라 이직 준비가 드러나지 않았으면 해. 프로필 수정 순서와 Open to Work 공개 범위에서 주의할 점을 알려줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '프로필 진단과 섹션별 수정안', description: '헤드라인, About 전문, 경력 개선안, 추가할 스킬과 반영 키워드' },
+      { order: '02', title: '실행 체크리스트', description: '사진·Featured·추천서 등 직접 처리할 항목' },
+    ],
+    postRunChecklist: [
+      '현재 회사의 비공개 지표나 고객사명이 공개 프로필에 들어가지 않았는지 확인합니다.',
+      '반영 전에 글자 수 제한과 설정 메뉴를 링크드인 화면에서 확인합니다.',
+    ],
+    tips: [
+      '목표 직무의 채용공고를 함께 주면 키워드를 실제 공고 표현에 맞출 수 있습니다.',
+      '키워드를 억지로 반복하기보다 About과 경력 문장 안에 자연스럽게 넣으세요.',
+    ],
+    cautions: '원본의 조회수 배수 같은 통계와 플랫폼 정책·글자 수는 검증되었거나 최신이라고 보장할 수 없습니다. 재직 중이라면 Open to Work를 리크루터 공개로 설정해도 완전한 비노출로 여기지 마세요.',
+    faq: [
+      {
+        question: '국문 프로필과 영문 프로필 중 무엇을 써야 하나요?',
+        answer: '지원 대상에 맞추세요. 외국계나 해외 리크루터가 목표라면 영문 초안을 요청하면 됩니다.',
+      },
+    ],
+    fileStructure: ['SKILL.md'],
+    skillMdPreview: `---
+name: linkedin-profile-optimizer
+description: Optimize LinkedIn profile for searchability, recruiter visibility, and engagement
+---`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 링크드인 문구 다듬기',
+      description: '프로필 텍스트와 목표 직무를 붙여넣고 "리크루터 검색 키워드를 반영해 헤드라인과 About을 다시 쓰고, 섹션별 수정 체크리스트를 만들어줘"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
+  },
+  {
+    slug: 'skill-interview-coach',
+    title: 'Interview Coach (세션이 이어지는 장기 면접 코칭)',
+    summary:
+      '`coaching_state.md`에 스토리뱅크·점수·진척을 저장해 다음 세션에서 이어 가며, 면접 녹취 분석과 반복 훈련을 지원하는 영문 MIT 면접 코치 스킬입니다.',
+    sourceUrl: INTERVIEW_COACH_REPO,
+    sourceName: 'noamseg',
+    isFeatured: true,
+    domains: ['career', 'meetings-comms'],
+    aiUses: ['writing-summary', 'search-analysis'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'interview-coach',
+    authorName: 'noamseg',
+    license: 'MIT',
+    repositoryUrl: INTERVIEW_COACH_REPO,
+    sourceFileUrl: `${INTERVIEW_COACH_REPO}/blob/main/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.ADVANCED,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 한 번의 모의면접으로 끝나지 않고 `coaching_state.md` 파일에 프로필, 스토리뱅크, 점수 이력, 훈련 단계, 실제 면접 결과를 누적해 몇 주 뒤에도 이어서 코칭합니다. `kickoff`, `stories`, `practice`, `mock`, `analyze`, `progress` 같은 명령으로 경험 정리·반복 훈련·녹취 분석·추세 점검을 수행하고, 답변은 Substance·Structure·Relevance·Credibility·Differentiation 5개 축(1~5점)으로 평가합니다.',
+    useCases: [
+      '서류 합격 후 1차 실무·2차 컬처핏·임원 면접까지 몇 주에 걸쳐 이어서 준비할 때',
+      '면접 직후 질문과 답변을 복기하거나 녹취 텍스트를 분석해 약점을 다음 연습에 반영할 때',
+      '여러 회사 면접에 재사용할 경험 사례를 스토리뱅크로 관리할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '새 대화마다 이력과 지난 피드백을 처음부터 다시 설명해야 한다.',
+        '실제 면접을 보고 나면 무엇이 반복되는 약점인지 기록이 남지 않는다.',
+      ],
+      afterItems: [
+        '세션을 시작하면 저장된 상태를 읽고 지금 우선할 다음 명령을 제안한다.',
+        '스토리뱅크, 점수 이력, 면접 결과가 쌓여 진척을 비교하며 훈련한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: 'kickoff로 코칭 프로필 생성', description: '이력서, 목표 직무, 면접 일정, 피드백 직설도(1~5)를 알려주면 진단과 실행 계획을 만들고 상태 파일에 저장합니다.', badge: 'kickoff' },
+      { step: 2, title: '스토리뱅크 구축과 기업별 준비', description: '`stories`로 경험 사례를 정리하고 `prep [company]`로 회사·직무별 준비 브리프를 만듭니다.', badge: 'stories·prep' },
+      { step: 3, title: '반복 훈련과 모의면접', description: '`practice` 드릴과 `mock [format]`을 한 번에 한 질문씩 진행합니다.', badge: 'practice·mock' },
+      { step: 4, title: '녹취 분석과 진척 추적', description: '실제 면접 후 `debrief`로 복기하고 `analyze`로 녹취를 채점한 뒤 `progress`로 추세와 결과를 확인합니다.', badge: 'analyze·progress' },
+    ],
+    prerequisites: [
+      { name: '파일을 읽고 쓸 수 있는 에이전트', required: true, description: '`coaching_state.md`를 저장해야 세션 간 상태가 이어집니다. 원본 README는 Claude Code(유료 Claude 플랜)와 OpenAI Codex(유료 ChatGPT 플랜)를 안내합니다.' },
+      { name: '저장소 전체 (references/ 포함)', required: true, description: '명령별 절차와 채점 기준이 `references/`에 있어 `SKILL.md`만 복사하면 동작이 불완전합니다.' },
+      { name: '이력서와 목표 직무', required: true, description: 'kickoff에서 면접 일정과 함께 입력합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/noamseg/interview-coach-skill 저장소를 별도 폴더에 클론하고 README의 Quick Start대로 interview-coach를 설정해줘. 기존 CLAUDE.md나 AGENTS.md는 덮어쓰지 마.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code',
+        steps: [
+          '저장소를 전용 폴더로 클론합니다.',
+          '클론한 폴더에서 `SKILL.md`의 이름을 `CLAUDE.md`로 바꿉니다.',
+          '그 폴더를 Claude Code로 열고 `kickoff`라고 입력합니다.',
+        ],
+        command: 'git clone https://github.com/noamseg/interview-coach-skill.git\ncd interview-coach-skill\nmv SKILL.md CLAUDE.md',
+        invokeExample: 'kickoff 한국어로 진행해줘. 2주 뒤 백엔드 1차 면접이 있어.',
+      },
+      {
+        environment: 'codex',
+        label: 'OpenAI Codex',
+        steps: [
+          '저장소를 전용 폴더로 클론합니다.',
+          '`SKILL.md`의 이름을 `AGENTS.md`로 바꾼 뒤 그 폴더를 Codex로 열고 `kickoff`라고 입력합니다.',
+        ],
+        command: 'git clone https://github.com/noamseg/interview-coach-skill.git\ncd interview-coach-skill\nmv SKILL.md AGENTS.md',
+        invokeExample: 'kickoff 한국어로 코칭해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '장기 코칭 시작', prompt: 'kickoff 한국어로 진행해줘. 3주 안에 국내 IT 기업 실무·컬처핏·임원 면접을 준비해야 해.' },
+      { label: '면접 녹취 분석', prompt: 'analyze 아래는 어제 실무 면접을 복기한 텍스트야. 한국어로 채점하고 가장 먼저 고칠 한 가지를 알려줘.' },
+      { label: '지난 세션 이어 하기', prompt: 'progress 저장된 코칭 상태를 기준으로 점수 추세를 정리하고 오늘 할 연습을 추천해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '세션 간 코칭 상태', description: '프로필·스토리뱅크·점수 이력·훈련 단계가 담긴 `coaching_state.md`' },
+      { order: '02', title: '채점 및 코칭 리포트', description: '5개 축 점수, 강점과 보완점, 우선 개선 과제' },
+      { order: '03', title: '다음 단계 추천', description: '현재 상태에 맞춘 다음 명령과 대안' },
+    ],
+    postRunChecklist: [
+      '세션을 마칠 때 `coaching_state.md`가 저장되었는지 확인합니다.',
+      '`coaching_state.md`와 녹취에는 개인정보가 담기므로 공개 저장소에 커밋하지 않습니다.',
+    ],
+    tips: [
+      '다음 세션도 같은 폴더에서 열어야 이전 코칭 상태를 이어받습니다.',
+      '회사 하나를 겨냥한 1회성 모의면접은 `hiring-sim-interview`, 몇 주간 약점을 추적하며 훈련할 때는 이 스킬이 적합합니다.',
+    ],
+    cautions: '점수는 코칭용 평가이며 합격을 보장하지 않습니다. 면접 녹음은 참석자 동의와 회사의 비밀유지 요청을 확인하고, 타인 정보는 지운 뒤 입력하세요. 국내 전형 정보는 채용 공고와 안내 메일로 직접 확인해야 합니다.',
+    faq: [
+      {
+        question: '기존 `hiring-sim-interview`와 무엇이 다른가요?',
+        answer: '`hiring-sim-interview`는 특정 회사 면접을 재현해 판정하는 시뮬레이션에 초점을 둡니다. 이 스킬은 `coaching_state.md`로 세션을 이어 가며 스토리뱅크, 녹취 분석, 진척 추적까지 관리합니다.',
+      },
+      {
+        question: '면접 외 명령도 있나요?',
+        answer: '이력서, 링크드인, 연봉 질문 대응, 감사 메일, 오퍼 후 협상 명령도 포함합니다.',
+      },
+    ],
+    fileStructure: ['SKILL.md', 'references/', 'README.md', 'coaching_state.md (kickoff 후 생성)'],
+    skillMdPreview: `---
+name: interview-coach
+description: High-rigor interview coaching skill for job seekers. Use when someone wants structured prep, transcript analysis, practice drills, storybank management, or performance tracking. Supports quick prep and full-system coaching across PM, Engineering, Design, Data Science, Research, Marketing, and Operations.
+---`,
+    webAlternative: {
+      title: '설치 없이 코칭 노트를 직접 이어 가며 연습하기',
+      description: '웹 AI에 "한 번에 한 질문씩 내고 답변을 근거·구조·적합성·신뢰성·차별성으로 평가한 뒤, 마지막에 다음 세션용 코칭 노트를 정리해줘"라고 요청하고, 다음 대화에 그 노트를 붙여넣으세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'cursor'],
+  },
+  {
+    slug: 'skill-technical-job-search',
+    title: 'Technical Job Search (개발자 구직: JD 분석·오퍼 평가·팔로업)',
+    summary:
+      '개발자 채용공고의 필수·우대 요건과 위험 신호를 분리하고, 이력서 맞춤화·커버레터·오퍼 평가·면접 후 팔로업 메일까지 돕는 GitHub awesome-copilot의 영문 MIT 스킬입니다.',
+    sourceUrl: `${AWESOME_COPILOT_REPO}/tree/main/skills/technical-job-search`,
+    sourceName: 'github',
+    domains: ['career', 'docs-reports', 'research'],
+    aiUses: ['search-analysis', 'writing-summary'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'technical-job-search',
+    authorName: 'github',
+    license: 'MIT',
+    repositoryUrl: AWESOME_COPILOT_REPO,
+    sourceFileUrl: `${AWESOME_COPILOT_REPO}/blob/main/skills/technical-job-search/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['GitHub Copilot', 'Claude Code', 'Codex', 'Cursor'],
+    overview:
+      '영문 스킬이며 한국어로 요청해도 동작합니다. 소프트웨어 엔지니어의 구체적인 구직 작업 5가지(JD 분석, 이력서 맞춤화, 커버레터, 오퍼 평가, 면접 후 팔로업 메일)를 처리합니다. JD는 필수 요건과 우대 요건을 나누고, 채용으로 풀려는 문제를 추론하며, 불명확한 업무 범위나 과도한 필수 기술 같은 위험 신호를 짚습니다. 국내 공고의 자격요건·우대사항을 그대로 붙여넣어 사용할 수 있습니다.',
+    useCases: [
+      '자격요건이 길게 나열된 국내 개발자 공고에서 실제 필수 요건을 가려 지원 여부를 정할 때',
+      '원화 연봉·성과급·스톡옵션과 온콜·팀 구성까지 개발자 오퍼를 점검할 때',
+      '면접 후 간결한 감사·팔로업 메일을 보내고 싶을 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '우대사항까지 모두 필수로 여겨 지원을 포기한다.',
+        '팔로업 메일에 자기 PR을 길게 반복한다.',
+      ],
+      afterItems: [
+        '필수·우대 요건, 이 채용이 풀려는 문제, 위험 신호를 나눠 판단한다.',
+        '대화에서 나온 구체적 내용을 담은 짧은 팔로업 메일을 얻는다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '작업 선택과 자료 입력', description: 'JD 분석, 이력서, 커버레터, 오퍼 평가, 팔로업 중 할 일을 정하고 공고·이력서·오퍼 내용을 붙여넣습니다.' },
+      { step: 2, title: '기준에 따른 분석·작성', description: '작업별 기준(JD 용어 일치, 성과 중심 문장, 보상·역할 명확성·회사 상태 점검 등)을 적용합니다.' },
+      { step: 3, title: '사실 확인 후 활용', description: '추론으로 표시할 부분과 수치를 확인하고 지원서나 메일에 반영합니다.' },
+    ],
+    prerequisites: [
+      { name: '채용공고·이력서·오퍼 중 작업 대상 자료', required: true, description: '진행 중인 구직 작업의 자료가 필요합니다. 일반적인 커리어 조언은 원본 스킬의 대상이 아닙니다.' },
+    ],
+    installPrompt:
+      'https://github.com/github/awesome-copilot 저장소의 skills/technical-job-search 스킬만 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'GitHub Copilot / Claude Code',
+        steps: [
+          'github/awesome-copilot의 `skills/technical-job-search` 폴더를 사용하는 에이전트의 스킬 디렉터리에 복사합니다.',
+          'JD를 붙여넣고 분석을 요청합니다.',
+        ],
+        invokeExample: '이 채용공고를 필수 요건, 우대 요건, 위험 신호로 분석해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: 'JD 분석', prompt: '아래 국내 백엔드 채용공고를 필수·우대 요건, 이 채용이 해결하려는 문제, 위험 신호로 나눠서 한국어로 분석해줘.' },
+      { label: '면접 후 팔로업', prompt: '어제 면접에서 결제 장애 대응 구조를 이야기했어. 국내 채용 담당자에게 보낼 3문장짜리 감사 메일을 써줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: 'JD·오퍼 분석 결과', description: '필수·우대 요건 구분, 채용 배경 추론, 위험 신호 또는 보상·역할·회사 점검 항목' },
+      { order: '02', title: '지원 문서·메일 초안', description: '공고에 맞춘 이력서 문장, 짧은 커버레터, 팔로업 메일' },
+    ],
+    postRunChecklist: [
+      '이력서에 반영한 JD 용어가 실제로 경험한 기술인지 확인합니다.',
+      '위험 신호는 단정하지 말고 면접이나 처우 협의에서 질문해 확인합니다.',
+    ],
+    tips: [
+      '요청할 때 "JD 분석", "오퍼 평가"처럼 작업을 하나씩 지정하세요.',
+      '커버레터는 요구하는 전형(주로 외국계 지원 등)에서만 만들고, 국내 자기소개서 문항을 대신하지 마세요.',
+    ],
+    cautions: '필수 요건 판정과 채용 배경은 공고 문구에서 추론한 결과입니다. 원본의 급여 조사 출처와 "48시간 미만 결정 압박은 위험 신호" 같은 기준은 해외 관행이 섞여 있어 국내 상황에 맞게 판단하세요.',
+    faq: [
+      {
+        question: '개발자가 아니어도 쓸 수 있나요?',
+        answer: '원본은 소프트웨어 엔지니어의 구직 작업을 대상으로 합니다. 다른 직군에는 평가 기준이 맞지 않을 수 있습니다.',
+      },
+    ],
+    fileStructure: ['SKILL.md'],
+    skillMdPreview: `---
+name: technical-job-search
+description: 'Use this skill when a software engineer asks for help with job search tasks: parsing or analyzing a job description, tailoring a CV/resume, writing a cover letter, evaluating a job offer, or drafting a post-interview follow-up email. Do not activate for general career advice unrelated to an active job search action.'
+license: MIT
+---`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 개발자 JD 분석하기',
+      description: '공고를 붙여넣고 "필수 요건과 우대 요건을 분리하고, 이 채용이 풀려는 문제와 위험 신호를 근거 문구와 함께 정리해줘"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt', 'microsoft-copilot'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'microsoft-copilot'],
   },
 ];
