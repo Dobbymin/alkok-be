@@ -1773,4 +1773,295 @@ Phase 0 (curl 진단) → Phase 1 (SEO 기반) → Phase 2 (의도 랜딩) → P
     toc: DEFAULT_SKILL_TOC,
     compatibleToolSlugs: ['claude', 'chatgpt', 'perplexity'],
   },
+  // GA4 Analytics Skill & MCPs (3)
+  {
+    slug: 'skill-marketingskills-analytics',
+    title: 'MarketingSkills Analytics (GA4 트래킹 설계·감사·이벤트 네이밍 스킬)',
+    summary:
+      'GA4·GTM 트래킹 플랜 설계, 표준 이벤트 매핑, 소문자·하이픈 UTM 규칙, PII 누출 점검과 검증 체크리스트를 제공하는 실무형 분석 설계 스킬입니다.',
+    sourceUrl: 'https://github.com/coreyhaines31/marketingskills',
+    sourceName: 'MarketingSkills (coreyhaines31)',
+    isFeatured: true,
+    domains: ['data-sheets', 'planning-slides'],
+    aiUses: ['search-analysis', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', 'claude-skills', 'ga4', '구글-애널리틱스', '트래킹'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'analytics',
+    authorName: 'coreyhaines31',
+    license: 'MIT',
+    repositoryUrl: 'https://github.com/coreyhaines31/marketingskills',
+    sourceFileUrl: 'https://github.com/coreyhaines31/marketingskills/blob/main/skills/analytics/SKILL.md',
+    executionVerification: SkillExecutionVerification.VERIFIED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Antigravity'],
+    overview:
+      '실시간 GA4 API를 호출하지 않는 대신, 서비스 목적에 맞는 이벤트 네이밍(snake_case), UTM 파라미터 규칙, SPA 페이지뷰 중복 방지, PII(이메일·토큰) 전송 차단 가드, DebugView 검증 기준까지 코드 구현 전후의 트래킹 품질을 체계적으로 설계·감사합니다.',
+    useCases: [
+      '신규 웹/앱 서비스에 GA4 gtag.js 또는 GTM 트래킹 플랜과 이벤트 명세를 처음 설계할 때',
+      'SPA 라우팅 환경에서 이중 page_view나 민감 쿼리 파라미터 유출이 없는지 감사할 때',
+      '마케팅 캠페인용 UTM 규칙을 팀 표준으로 통일하고 전환 측정 기준을 정리할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '개발자·기획자마다 이벤트 이름과 파라미터 키를 제각각 심어 나중에 리포트 집계가 깨진다.',
+        '이메일·인증 토큰이 URL 쿼리나 이벤트 파라미터에 섞여 들어가 개인정보 규정을 위반한다.',
+      ],
+      afterItems: [
+        'GA4 표준 이벤트와 snake_case 커스텀 이벤트를 일관된 트래킹 플랜으로 먼저 정의한다.',
+        'PII 차단 가드와 SPA send_page_view 제어 체크리스트로 깨끗한 데이터만 수집한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '비즈니스 질문·핵심 전환 정의', description: '의사결정에 필요한 핵심 전환(가입, 검색, 저장 등)과 맞춤 측정기준을 먼저 선정합니다.' },
+      { step: 2, title: '이벤트·UTM 네이밍 및 PII 가드 설계', description: 'snake_case 이벤트명과 민감 정보(이메일·JWT·쿼리 토큰) 제거 규칙을 코드에 반영합니다.' },
+      { step: 3, title: 'DebugView 및 향상된 측정 검증', description: '개발 환경 디버그 플래그와 DebugView로 라우트당 1회 page_view 및 파라미터 수신을 확인합니다.' },
+    ],
+    prerequisites: [
+      { name: '스킬 지원 AI 에이전트', required: true, description: 'Claude Code, Antigravity, Cursor, Codex 등 SKILL.md를 읽는 에이전트가 필요합니다.' },
+      { name: 'Node.js (npx skills CLI)', required: false, description: '원클릭 전역 설치(npx skills add) 시 필요합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/coreyhaines31/marketingskills 저장소의 analytics 스킬을 설치하고 내 웹 프로젝트의 GA4 트래킹 플랜과 PII 차단 가드를 점검해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code / Antigravity',
+        steps: [
+          '터미널에서 skills CLI로 analytics 스킬을 전역 설치합니다.',
+          '프로젝트 루트에서 트래킹 설계 또는 기존 gtag.js 코드 감사를 요청합니다.',
+        ],
+        command: 'npx skills add https://github.com/coreyhaines31/marketingskills --skill analytics -g -y',
+        invokeExample: '/analytics Next.js App Router 서비스에 GA4 gtag.js 트래킹과 PII 차단 가드를 설계해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '신규 GA4 트래킹 설계', prompt: '우리 Next.js 웹 서비스의 핵심 전환(회원가입·검색·북마크) GA4 이벤트 명세와 gtag.js 헬퍼를 설계해줘.' },
+      { label: '기존 트래킹 PII·중복 감사', prompt: '현재 페이지뷰와 커스텀 이벤트 코드에서 이중 전송과 이메일·토큰 누출 위험이 있는지 점검해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: 'GA4 이벤트 명세표', description: '이벤트명, 파라미터, 트리거 시점, 맞춤 측정기준 목록' },
+      { order: '02', title: 'PII·중복 방지 구현/감사 체크리스트', description: 'sanitize 가드와 DebugView 검증 시나리오' },
+    ],
+    postRunChecklist: [
+      'GA4 웹 스트림의 향상된 측정에서 SPA 중복 집계를 막기 위해 브라우저 방문 기록 기반 페이지 변경 옵션을 점검하세요.',
+      '광고 차단기를 끈 상태에서 GA4 DebugView에 라우트당 1건의 page_view가 찍히는지 확인하세요.',
+    ],
+    tips: [
+      '실시간 데이터 조회가 필요할 때는 Stape Hosted GA4 MCP 또는 Google 공식 GA4 MCP와 함께 사용하면 설계부터 리포트 분석까지 한 번에 연결됩니다.',
+    ],
+    cautions: '이 스킬은 설계·감사 지침을 제공하며, 실제 GA4 리포트 데이터를 직접 조회하려면 GA4 MCP 서버를 함께 연결해야 합니다.',
+    faq: [
+      { question: '예전 이름인 analytics-tracking과 같은 스킬인가요?', answer: '네, coreyhaines31/marketingskills 저장소에서 analytics-tracking 스킬이 analytics로 이름이 통합되었습니다.' },
+    ],
+    fileStructure: ['SKILL.md', 'references/event-library.md'],
+    skillMdPreview: `---
+name: analytics
+description: Set up or audit analytics, tracking plans, GA4, GTM, UTMs.
+---
+# Analytics Tracking
+1. Track for Decisions, Not Data
+2. Name Things Consistently (snake_case, GA4 recommended events)
+3. Maintain Data Quality & PII Hygiene`,
+    webAlternative: {
+      title: '설치 없이 Claude/ChatGPT로 GA4 트래킹 플랜 만들기',
+      description: '로컬 에이전트를 쓰지 않는다면 서비스 주요 화면 목록을 웹 AI에 붙여넣고 GA4 표준 이벤트 표를 먼저 받아보세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'cursor'],
+  },
+  {
+    slug: 'mcp-stape-google-analytics',
+    title: 'Stape Hosted GA4 MCP (GCP 설정 없는 무료 OAuth 구글 애널리틱스 MCP)',
+    summary:
+      'Google 공식 GA4 MCP 서버를 Stape가 무료로 원격 호스팅해 GCP 프로젝트나 서비스 계정 JSON 없이 브라우저 OAuth 로그인만으로 1~2분 만에 GA4 데이터를 조회하는 원격 MCP입니다.',
+    sourceUrl: 'https://github.com/stape-io/google-analytics-mcp',
+    sourceName: 'Stape Hosted MCP',
+    isFeatured: true,
+    domains: ['data-sheets', 'planning-slides'],
+    aiUses: ['search-analysis', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', 'mcp', 'ga4', '구글-애널리틱스', '데이터-분석'],
+    skillKind: SkillKind.MCP,
+    skillSlug: 'google-analytics',
+    authorName: 'Stape',
+    license: 'Apache-2.0',
+    repositoryUrl: 'https://github.com/stape-io/google-analytics-mcp',
+    sourceFileUrl: 'https://mcp-google-analytics.stape.io/mcp',
+    executionVerification: SkillExecutionVerification.VERIFIED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor'],
+    overview:
+      'GCP 콘솔에서 Analytics Admin/Data API를 활성화하고 서비스 계정 키를 발급받는 번거로움을 없애고, `https://mcp-google-analytics.stape.io/mcp` 원격 엔드포인트에 Google 계정 OAuth 로그인만 연결하면 에이전트에서 즉시 GA4 속성 목록과 실시간·기간별 리포트를 조회합니다.',
+    useCases: [
+      'GCP 설정 없이 1~2분 만에 내 GA4 속성의 트래픽·유입 경로·이벤트 데이터를 AI로 조회하고 싶을 때',
+      '주간/월간 페이지뷰 상위 콘텐츠, 검색어, 이탈률 급변 원인을 대화형으로 분석할 때',
+      '여러 GA4 속성을 빠르게 전환하며 대시보드 대신 자연어로 KPI 요약을 뽑을 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        'GA4 리포트를 확인하려고 매번 탐색 보고서 필터를 클릭하고 CSV를 내려받는다.',
+        '로컬 MCP를 쓰기 위해 GCP 프로젝트 생성·API 활성화·JSON 키 관리까지 직접 해야 한다.',
+      ],
+      afterItems: [
+        '원격 MCP URL을 한 줄 추가하고 브라우저 OAuth 로그인 한 번으로 바로 연결한다.',
+        '자연어 질문만으로 GA4 속성 조회, 인기 페이지, 이벤트 집계를 즉시 요약받는다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '원격 HTTP MCP 등록', description: 'Claude Code CLI 또는 Antigravity mcp_config.json에 Stape MCP URL을 등록합니다.' },
+      { step: 2, title: '브라우저 Google OAuth 로그인', description: '첫 호출 또는 /mcp 메뉴에서 GA4 권한이 있는 Google 계정으로 로그인해 승인합니다.' },
+      { step: 3, title: 'GA4 속성·리포트 자연어 조회', description: '속성 ID 확인 후 기간별 페이지뷰, 이벤트, 유입 채널 분석을 요청합니다.' },
+    ],
+    prerequisites: [
+      { name: 'GA4 속성 접근 권한이 있는 Google 계정', required: true, description: '조회할 GA4 속성에 최소 뷰어(Viewer) 이상 권한이 있어야 합니다.' },
+      { name: 'MCP 지원 에이전트', required: true, description: 'Claude Code, Antigravity, Cursor 등 원격 HTTP MCP를 지원해야 합니다.' },
+    ],
+    installPrompt:
+      'Stape 원격 GA4 MCP(https://mcp-google-analytics.stape.io/mcp)를 내 에이전트에 연결하고 OAuth 인증 후 GA4 속성 목록을 조회하는 방법을 알려줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code',
+        steps: [
+          'CLI로 원격 HTTP MCP를 user 스코프에 등록합니다.',
+          'claude 실행 후 /mcp에서 google-analytics를 선택해 Authenticate로 브라우저 OAuth 로그인을 완료합니다.',
+        ],
+        command: 'claude mcp add --transport http --scope user google-analytics https://mcp-google-analytics.stape.io/mcp',
+        invokeExample: '내 GA4 속성 목록 조회하고 최근 7일간 인기 페이지와 search 이벤트를 요약해줘.',
+      },
+      {
+        environment: 'antigravity',
+        label: 'Antigravity',
+        steps: [
+          '~/.gemini/config/mcp_config.json의 mcpServers에 google-analytics 엔드포인트를 추가합니다.',
+          'MCP 설정 패널에서 서버 새로고침 후 OAuth 로그인을 승인합니다.',
+        ],
+        command: '"google-analytics": { "url": "https://mcp-google-analytics.stape.io/mcp" }',
+        invokeExample: '내 GA4 속성에서 최근 7일 유입 채널별 세션과 전환 이벤트를 분석해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: 'GA4 속성 및 인기 페이지 조회', prompt: '내 GA4 속성 목록을 조회하고 최근 7일간 페이지뷰 상위 10개 페이지와 전환 이벤트를 정리해줘.' },
+      { label: '검색어·유입 채널 분석', prompt: '최근 14일 search 이벤트의 주요 검색어와 유입 소스별 이탈률을 비교 분석해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: 'GA4 계정·속성 목록 표', description: '접근 가능한 accountId, propertyId, 표시 이름 요약' },
+      { order: '02', title: '기간별 트래픽·이벤트 리포트', description: '상위 페이지, 이벤트 수, 유입 채널 기반 인사이트' },
+    ],
+    postRunChecklist: [
+      'OAuth 로그인한 Google 계정이 조회하려는 GA4 속성의 관리자 또는 뷰어인지 확인하세요.',
+      '신규 GA4 속성은 실시간 보고서 외 일반 기간 리포트 반영까지 최대 24~48시간이 걸릴 수 있습니다.',
+    ],
+    tips: [
+      'GCP 설정 없이 빠르게 테스트하거나 개인/사이드 프로젝트 GA4를 연동할 때 가장 간편합니다.',
+    ],
+    cautions: '제3자(Stape) 호스팅 원격 MCP를 경유하므로, 엄격한 사내 보안/프라이버시 정책이 있는 기업 환경에서는 Google 공식 로컬 GA4 MCP를 사용하세요.',
+    faq: [
+      { question: '속성 목록이 0개로 나와요.', answer: 'OAuth 로그인한 Google 계정이 GA4 속성에 권한이 없는 다른 계정일 가능성이 높습니다. 해당 계정에 뷰어 권한을 부여하거나 재인증하세요.' },
+    ],
+    fileStructure: ['mcp_config.json (remote HTTP OAuth)'],
+    skillMdPreview: `# Stape Hosted GA4 MCP
+Remote URL: https://mcp-google-analytics.stape.io/mcp
+Auth: Google OAuth (no GCP setup required)
+Tools: get_account_summaries, run_report, run_realtime_report, get_metadata`,
+    webAlternative: {
+      title: 'MCP 없이 Google Analytics 웹 콘솔에서 바로 확인하기',
+      description: 'MCP 연동이 어렵다면 Google Analytics 콘솔의 보고서 탐색기에서 CSV를 내보내 웹 AI에 업로드해 분석하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'cursor'],
+  },
+  {
+    slug: 'mcp-google-analytics-official',
+    title: 'Google 공식 GA4 MCP (로컬 실행·프라이버시 최우선 Admin/Data API MCP)',
+    summary:
+      'Google Analytics 팀이 공식 유지보수하는 로컬 실행형(pipx/Docker) GA4 MCP 서버로, 제3자 서버를 거치지 않고 Admin·Data API를 통해 안전하게 GA4 데이터를 조회합니다.',
+    sourceUrl: 'https://github.com/googleanalytics/google-analytics-mcp',
+    sourceName: 'Google Analytics Official',
+    isFeatured: false,
+    domains: ['data-sheets', 'planning-slides'],
+    aiUses: ['search-analysis', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', 'mcp', 'ga4', '구글-애널리틱스', '데이터-분석'],
+    skillKind: SkillKind.MCP,
+    skillSlug: 'google-analytics-mcp',
+    authorName: 'Google Analytics',
+    license: 'Apache-2.0',
+    repositoryUrl: 'https://github.com/googleanalytics/google-analytics-mcp',
+    sourceFileUrl: 'https://github.com/googleanalytics/google-analytics-mcp/blob/main/README.md',
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor'],
+    overview:
+      'GA4 단독 MCP 중 가장 신뢰도가 높은 Google 공식 서버입니다. 내 로컬 머신에서 `pipx` 또는 Docker로 직접 실행되어 제3자 호스팅 서버로 데이터가 나가지 않으며, Admin API·Data API·실시간 리포트·속성 주석(선택)까지 공식 지원합니다.',
+    useCases: [
+      '회사 프로덕션 GA4 데이터를 외부 중계 서버 없이 로컬 환경에서만 안전하게 조회해야 할 때',
+      'GCP 서비스 계정(뷰어 최소 권한)을 기반으로 팀 표준 보안 감사를 통과하는 AI 분석 환경을 구성할 때',
+      'GA4 측정기준·측정항목 메타데이터를 포함해 정교한 커스텀 리포트를 반복 추출할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '보안 정책상 외부 원격 MCP에 회사 GA4 OAuth 권한을 위임할 수 없어 AI 분석을 포기한다.',
+      ],
+      afterItems: [
+        '로컬 stdio 프로세스 + 뷰어(Viewer) 전용 서비스 계정으로 사내 보안 기준을 지키며 GA4를 조회한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: 'GCP API 활성화 및 뷰어 키 발급', description: 'Google Analytics Admin/Data API를 켜고 GA4 속성에 뷰어(Viewer) 권한만 부여한 서비스 계정 JSON 키를 발급받습니다.' },
+      { step: 2, title: '키 파일 외부 보관 및 환경변수 설정', description: 'JSON 키를 프로젝트 저장소 밖에 보관하고 GOOGLE_APPLICATION_CREDENTIALS 경로를 지정합니다.' },
+      { step: 3, title: 'pipx/Docker 로컬 MCP 등록 및 조회', description: '에이전트 MCP 설정에 로컬 명령을 등록하고 리포트를 조회합니다.' },
+    ],
+    prerequisites: [
+      { name: 'Python / pipx 또는 Docker', required: true, description: '로컬에서 google-analytics-mcp 서버를 실행하기 위해 필요합니다.' },
+      { name: 'GCP 서비스 계정 JSON (뷰어 권한)', required: true, description: '프로젝트 저장소 외부의 안전한 경로에 보관해야 합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/googleanalytics/google-analytics-mcp 공식 로컬 MCP를 pipx와 서비스 계정(Viewer 최소 권한)으로 안전하게 설정하는 방법을 안내해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code / Antigravity (pipx)',
+        steps: [
+          '서비스 계정 JSON 키를 저장소 밖(~/.secrets/ga4-viewer.json)에 저장합니다.',
+          'GOOGLE_APPLICATION_CREDENTIALS 환경변수와 함께 pipx run google-analytics-mcp를 MCP 서버로 등록합니다.',
+        ],
+        command: 'GOOGLE_APPLICATION_CREDENTIALS=~/.secrets/ga4-viewer.json pipx run google-analytics-mcp',
+        invokeExample: 'properties/123456789 속성의 최근 30일 채널별 세션과 전환 이벤트를 분석해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '주간 KPI·전환 리포트 생성', prompt: '우리 GA4 속성의 지난 7일 vs 그 전 7일 세션·활성 사용자·핵심 이벤트 증감표를 만들어줘.' },
+      { label: '트래픽 급감 원인 진단', prompt: '최근 3일간 특정 랜딩 페이지의 이탈률과 유입 채널 변화를 조회해 원인을 진단해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '로컬 API 기반 GA4 비교 리포트', description: '기간 대비 증감률과 세그먼트별 수치' },
+      { order: '02', title: '보안·최소 권한 점검 확인', description: '뷰어 권한 및 외부 키 격리 준수' },
+    ],
+    postRunChecklist: [
+      '서비스 계정 권한이 반드시 뷰어(Viewer)인지 확인하고, JSON 키 파일이 Git 저장소에 포함되지 않았는지 점검하세요.',
+    ],
+    tips: [
+      '9개 툴 스키마가 커서 매 턴 약 13.6k 토큰을 소비할 수 있으므로, 데이터를 조회할 때만 MCP를 활성화해 두는 것이 경제적입니다.',
+    ],
+    cautions: '서비스 계정 JSON 키를 프로젝트 폴더 내부에 두면 커밋 유출 위험이 있으므로 반드시 홈 디렉터리 외부 보안 경로에 보관하세요.',
+    faq: [
+      { question: 'Stape MCP와 언제 구분해 쓰나요?', answer: '빠른 개인 테스트는 Stape 원격 MCP가 편하고, 회사/프로덕션 보안이 중요할 때는 Google 공식 로컬 MCP가 적합합니다.' },
+    ],
+    fileStructure: ['pipx run google-analytics-mcp', '~/.secrets/ga4-viewer.json'],
+    skillMdPreview: `# Google Analytics Official MCP
+Package: google-analytics-mcp (Apache-2.0)
+Run: pipx run google-analytics-mcp / Docker
+Auth: GOOGLE_APPLICATION_CREDENTIALS (Viewer role recommended)`,
+    webAlternative: {
+      title: '로컬 환경 설정 없이 Stape MCP 또는 CSV 분석 활용하기',
+      description: 'GCP 설정이 부담스럽다면 Stape Hosted GA4 MCP로 먼저 테스트하거나 GA4 탐색 보고서 CSV를 내려받아 분석하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'cursor'],
+  },
 ];
