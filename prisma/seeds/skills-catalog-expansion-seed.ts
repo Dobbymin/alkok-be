@@ -1595,4 +1595,182 @@ Web directory: https://prompts.chat/`,
     toc: DEFAULT_SKILL_TOC,
     compatibleToolSlugs: ['chatgpt', 'claude', 'cursor'],
   },
+  {
+    slug: 'skill-fire-your-seo-agency',
+    title: 'Fire Your SEO Agency (SEO·AEO·GEO·LLMO·NEO 5레인 최적화 스킬)',
+    summary:
+      '검색엔진(SEO)·답변엔진(AEO)·생성 AI(GEO)·LLM 인지(LLMO)·네이버 AI 브리핑(NEO) 5레인을 크롤러 눈(curl)으로 진단·구현하고 14일 재측정 루프까지 세팅하는 스킬입니다.',
+    sourceUrl: 'https://github.com/leopard627/fire-your-seo-agency',
+    sourceName: 'leopard627 / fire-your-seo-agency',
+    isFeatured: true,
+    domains: ['content-design', 'research'],
+    aiUses: ['search-analysis', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', 'claude-skills', 'seo', 'geo', '네이버-seo'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'fire-your-seo-agency',
+    authorName: 'leopard627',
+    license: 'MIT',
+    repositoryUrl: 'https://github.com/leopard627/fire-your-seo-agency',
+    sourceFileUrl:
+      'https://github.com/leopard627/fire-your-seo-agency/blob/main/SKILL.md',
+    executionVerification: SkillExecutionVerification.VERIFIED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Antigravity', 'Cursor'],
+    overview:
+      '월 수백만 원짜리 SEO·AI 노출 대행사 체크리스트를 에이전트 스킬로 표준화한 오픈소스 플레이북입니다. 자바스크립트 없는 크롤러의 눈(`curl`)으로 사이트를 진단해 5레인 점수표를 만든 뒤, SSR 노출·사이트맵·JSON-LD·`llms.txt`·AI 크롤러 정책·네이버 AI 브리핑 인용 구조·14일 재측정 루프까지 단계별로 구현합니다.',
+    useCases: [
+      '우리 서비스가 Google·Bing뿐 아니라 ChatGPT·Perplexity·Claude·네이버 AI 브리핑에 출처로 인용되게 만들고 싶을 때',
+      'Next.js 등 SSR 서비스에 `noindex`·Soft-404·CSR 바일아웃(Suspense 내 `useSearchParams` 등) 사고가 없는지 크롤러 관점에서 감사할 때',
+      '동적 `/llms.txt`, `/llms-full.txt`, `/feed.xml`, AI 봇 `robots.txt` 정책과 14일 재측정 기준선을 한 번에 세팅할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '메타 태그나 사이트맵만 대충 넣고 AI 검색(GEO)·네이버 AI 브리핑(NEO) 대응은 감으로 방치한다.',
+        '수정 후에도 실제 `curl` HTML에 본문이 있는지, 14일 뒤 노출·클릭·인용이 늘었는지 측정하지 않는다.',
+      ],
+      afterItems: [
+        'Phase 0 `curl` 진단으로 5레인(SEO·AEO·GEO·LLMO·NEO) 점수표와 우선순위를 먼저 뽑고 코드를 수정한다.',
+        '기준선 기록과 14일 후 재측정 일정, IndexNow·서치어드바이저·Bing 등록까지 완료 조건으로 닫는다.',
+      ],
+    },
+    workflowSteps: [
+      {
+        step: 1,
+        title: 'Phase 0 — 크롤러의 눈 진단 (`curl`)',
+        description:
+          'JS 없이 받은 HTML(`h1`, `noindex`, `ld+json`), `robots.txt`, `sitemap.xml`, `llms.txt`, 404 위생, `/feed.xml`을 점검해 5레인 점수표를 생성합니다.',
+      },
+      {
+        step: 2,
+        title: 'Phase 1~3 — SEO·AEO·GEO·LLMO 기술 구현',
+        description:
+          'SSR 노출·사이트맵·고유 메타·`Organization`/`FAQPage`/`HowTo` JSON-LD·`llms.txt`·AI 봇 허용 정책을 정공법으로 구현합니다.',
+      },
+      {
+        step: 3,
+        title: 'Phase 4~6 — NEO(네이버)·콘텐츠·14일 측정 루프',
+        description:
+          '네이버 서치어드바이저·RSS·AI 브리핑 구조화 사실 요건을 반영하고, 기준선 기록 및 14일 뒤 재측정 계획을 세팅합니다.',
+      },
+    ],
+    prerequisites: [
+      {
+        name: '스킬 지원 코딩 에이전트',
+        required: true,
+        description: 'Claude Code, Codex, Antigravity 또는 Cursor가 필요합니다.',
+      },
+      {
+        name: 'curl 및 대상 사이트 코드베이스/도메인',
+        required: true,
+        description: '라이브 도메인 또는 로컬 프로덕션 빌드를 `curl`로 직접 검증할 수 있어야 합니다.',
+      },
+    ],
+    installPrompt:
+      'https://github.com/leopard627/fire-your-seo-agency 저장소를 ~/.agents/skills/fire-your-seo-agency 에 클론하고 ~/.claude/skills/fire-your-seo-agency 로 심볼릭 링크를 연결한 뒤 내 사이트를 5레인 기준으로 진단해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code',
+        steps: [
+          '플러그인 마켓플레이스 추가 또는 `~/.claude/skills/fire-your-seo-agency`로 저장소를 클론합니다.',
+          '대상 도메인 또는 로컬 프로젝트에서 스킬을 호출합니다.',
+        ],
+        command:
+          'git clone https://github.com/leopard627/fire-your-seo-agency.git ~/.claude/skills/fire-your-seo-agency',
+        invokeExample: '/fire-your-seo-agency https://example.com 사이트의 SEO·GEO 5레인을 진단해줘.',
+      },
+      {
+        environment: 'codex-antigravity',
+        label: 'Codex / Antigravity',
+        steps: [
+          '`~/.agents/skills/fire-your-seo-agency`에 저장소를 클론합니다.',
+          '에이전트에게 대상 도메인의 5레인 진단 및 구현을 요청합니다.',
+        ],
+        command:
+          'git clone https://github.com/leopard627/fire-your-seo-agency.git ~/.agents/skills/fire-your-seo-agency',
+        invokeExample: 'fire-your-seo-agency 스킬로 우리 웹앱의 SEO와 GEO(llms.txt, AI 크롤러, JSON-LD)를 점검하고 고쳐줘.',
+      },
+    ],
+    examplePrompts: [
+      {
+        label: '5레인 전체 진단',
+        prompt:
+          'fire-your-seo-agency 스킬로 https://alkok.dobbymin.cloud 의 SEO·AEO·GEO·LLMO·NEO 상태를 진단하고 점수표로 정리해줘.',
+      },
+      {
+        label: 'GEO(llms.txt + AI 크롤러) 세팅',
+        prompt:
+          'Next.js App Router 프로젝트에 동적 /llms.txt, /llms-full.txt와 AI 검색·학습 크롤러 허용 robots.ts를 구현해줘.',
+      },
+      {
+        label: '네이버 NEO + 14일 측정 루프',
+        prompt:
+          '네이버 서치어드바이저용 /feed.xml(RSS)과 IndexNow 엔드포인트를 추가하고 14일 재측정 체크리스트를 만들어줘.',
+      },
+    ],
+    expectedOutputs: [
+      {
+        order: '01',
+        title: '5레인 진단 점수표 (SEO·AEO·GEO·LLMO·NEO)',
+        description: '`curl` 증빙 기반 ✅/⚠️/❌ 상태와 한 줄 근거, 우선순위 제안',
+      },
+      {
+        order: '02',
+        title: '기술 기반 & GEO·NEO 구현 결과',
+        description: 'SSR·메타·JSON-LD·`robots.txt`·`llms.txt`·`feed.xml` 수정 및 Before/After 비교',
+      },
+      {
+        order: '03',
+        title: '14일 재측정 기준선 리포트',
+        description: 'GSC·Bing·네이버 서치어드바이저·AI 인용 테스트 쿼리 추적표',
+      },
+    ],
+    postRunChecklist: [
+      '수정 후 반드시 로컬 프로덕션 빌드 또는 라이브 도메인에 `curl`을 날려 JS 없이 `<h1>`·메타·JSON-LD·404가 정상인지 확인합니다.',
+      'Google Search Console, Bing Webmaster Tools, 네이버 서치어드바이저에 `sitemap.xml`과 `feed.xml`을 제출하고 14일 뒤 재측정 일정을 등록합니다.',
+    ],
+    tips: [
+      'Google 검색뿐 아니라 ChatGPT 검색·Copilot 인용을 노린다면 Bing Webmaster Tools 등록(GSC 원클릭 임포트)을 빠뜨리지 마세요.',
+      '백링크 구매·키워드 스터핑·가시 텍스트와 다른 거짓 JSON-LD는 도메인 신뢰를 깎으므로 정공법만 적용하세요.',
+    ],
+    cautions:
+      'Next.js App Router에서 세그먼트 `loading.tsx`가 있으면 `notFound()` 호출 시에도 HTTP 200 헤더가 먼저 스트리밍될 수 있으므로 `<meta name="robots" content="noindex">`와 함께 점검하세요.',
+    faq: [
+      {
+        question: 'SEO와 GEO·AEO·NEO의 차이가 뭔가요?',
+        answer:
+          'SEO는 검색 크롤러 색인, AEO는 AI 요약 박스의 문장 추출, GEO는 ChatGPT·Perplexity 등의 1차 출처 인용, LLMO는 모델 지식 내 브랜드 인지, NEO는 네이버 검색·AI 브리핑 노출에 초점을 맞춥니다.',
+      },
+      {
+        question: '블로그 글 자동 대량 발행도 해주나요?',
+        answer:
+          '아니요. 이 스킬은 정공법을 원칙으로 하며, 근거 데이터와 원출처 대조·사람 검수가 없는 대량 자동 발행과 백링크 구매는 거부합니다.',
+      },
+    ],
+    fileStructure: [
+      'SKILL.md',
+      'references/seo.md',
+      'references/aeo.md',
+      'references/geo.md',
+      'references/llmo.md',
+      'references/neo-naver.md',
+      'references/content.md',
+      'references/measure.md',
+    ],
+    skillMdPreview: `---
+name: fire-your-seo-agency
+description: SEO·AEO·GEO·LLMO·NEO(네이버) 다섯 레인을 진단하고 직접 구현하며, 측정 루프까지 세팅하는 스킬.
+---
+# fire-your-seo-agency — 운영 절차
+Phase 0 (curl 진단) → Phase 1 (SEO 기반) → Phase 2 (의도 랜딩) → Phase 3 (AEO+GEO+LLMO) → Phase 4 (NEO 네이버) → Phase 5 (콘텐츠) → Phase 6 (14일 측정 루프)`,
+    webAlternative: {
+      title: '설치 없이 웹 AI로 SEO·GEO 체크리스트 점검하기',
+      description:
+        '로컬 에이전트가 없다면 ChatGPT·Claude·Perplexity에 페이지 HTML 소스와 `robots.txt`·`sitemap.xml`을 붙여넣고 5레인 체크리스트 진단을 요청할 수 있습니다.',
+      recommendedTools: ['claude', 'chatgpt', 'perplexity'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'perplexity'],
+  },
 ];
