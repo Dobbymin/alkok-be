@@ -13,6 +13,8 @@ const RESUMESKILLS_REPO = 'https://github.com/Paramchoudhary/ResumeSkills';
 const RESUMESKILLS_SKILL_BLOB = `${RESUMESKILLS_REPO}/blob/main/skills`;
 const INTERVIEW_COACH_REPO = 'https://github.com/noamseg/interview-coach-skill';
 const AWESOME_COPILOT_REPO = 'https://github.com/github/awesome-copilot';
+const WORKOPIA_REPO = 'https://github.com/workopia/workopia-mcp';
+const RESUME_BUILDER_REPO = 'https://github.com/dabydat/resume-builder-skill';
 
 export const CAREER_SEED_SKILLS: SeedSkillInput[] = [
   {
@@ -1870,5 +1872,313 @@ license: MIT
     },
     toc: DEFAULT_SKILL_TOC,
     compatibleToolSlugs: ['claude', 'chatgpt', 'microsoft-copilot'],
+  },
+  {
+    slug: 'plugin-resumeskills',
+    title: 'ResumeSkills (이력서·지원·면접·협상 영문 스킬 묶음)',
+    summary:
+      '이력서 ATS 점검, 성과 문장 작성, 공고 맞춤화, 커버레터, 링크드인, 면접, 연봉 협상 스킬을 한 저장소에서 설치하는 영문 MIT 스킬 모음입니다.',
+    sourceUrl: RESUMESKILLS_REPO,
+    sourceName: 'Paramchoudhary',
+    domains: ['career', 'docs-reports'],
+    aiUses: ['writing-summary', 'search-analysis'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', '이력서점검', 'claude-skills'],
+    skillKind: SkillKind.PLUGIN,
+    skillSlug: 'resumeskills',
+    authorName: 'Paramchoudhary',
+    license: 'MIT',
+    repositoryUrl: RESUMESKILLS_REPO,
+    sourceFileUrl: `${RESUMESKILLS_REPO}/blob/main/README.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.BEGINNER,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'Windsurf'],
+    overview:
+      '영문 스킬 묶음이며 이력서 작성부터 지원 문서, 면접 준비, 오퍼 비교까지 작업별 SKILL.md가 나뉘어 있습니다. 설치해 두면 요청 내용에 맞는 스킬을 에이전트가 골라 쓰는 방식입니다. 알콕에 개별 등록한 `salary-negotiation-prep`, `offer-comparison-analyzer`, `career-changer-translator`, `linkedin-profile-optimizer`도 이 저장소에 들어 있으므로, 하나만 필요하면 개별 항목을 보세요. 기준과 예시는 영문 지원서 중심이라 국내 지정 양식에는 그대로 맞지 않을 수 있습니다.',
+    useCases: [
+      '외국계·해외 지원을 위해 영문 이력서의 형식과 공고 키워드를 점검할 때',
+      '업무 나열식 경력 문장을 성과 중심 문장으로 고치고 커버레터까지 이어서 만들 때',
+      '이직 과정의 링크드인 정리, 면접 답변 준비, 오퍼 비교를 같은 도구 모음에서 처리할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '서류, 링크드인, 면접, 협상마다 필요한 프롬프트를 따로 찾아야 한다.',
+        '어떤 기준으로 이력서를 고쳐야 하는지 매번 설명해야 한다.',
+      ],
+      afterItems: [
+        '작업별 점검 항목과 출력 틀이 스킬로 준비되어 있어 자료만 주면 된다.',
+        '필요한 스킬 폴더만 골라 쓰거나 전체를 한 번에 설치할 수 있다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '설치', description: '`npx skills add Paramchoudhary/ResumeSkills`로 설치하거나 `skills/` 폴더에서 필요한 것만 복사합니다.' },
+      { step: 2, title: '자료 입력과 작업 요청', description: '이력서와 채용공고를 주고 ATS 점검, 문장 수정, 커버레터처럼 할 일을 지정합니다.' },
+      { step: 3, title: '사실 검수', description: '추가된 키워드와 수치가 실제 경험과 맞는지 확인한 뒤 반영합니다.' },
+    ],
+    prerequisites: [
+      { name: '스킬을 지원하는 에이전트', required: true, description: 'Claude Code, Codex, Cursor 등 SKILL.md를 읽는 환경이 필요합니다.' },
+      { name: '기존 이력서', required: true, description: '실제 경험이 담긴 초안과, 가능하면 지원할 채용공고를 준비합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Paramchoudhary/ResumeSkills 저장소의 스킬을 현재 프로젝트에 설치해줘. 설치 전에 포함된 스킬 목록을 알려줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (skills CLI)',
+        steps: [
+          '프로젝트에만 설치하려면 아래 명령을 실행합니다. 모든 프로젝트에서 쓰려면 `-g` 옵션을 더합니다.',
+          '이력서를 붙여넣고 원하는 작업을 요청합니다.',
+        ],
+        command: 'npx skills add Paramchoudhary/ResumeSkills',
+        invokeExample: '이 영문 이력서를 첨부한 채용공고 기준으로 ATS 점검해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: 'ATS·공고 매칭 점검', prompt: '이 영문 이력서와 채용공고를 비교해 빠진 키워드와 형식 문제를 알려줘. 내가 경험하지 않은 기술은 추가하지 마.' },
+      { label: '성과 문장 다듬기', prompt: '아래 경력 3줄을 행동·방법·결과가 보이는 영문 문장으로 고쳐줘. 수치가 없으면 [확인 필요]로 남겨줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '점검 결과', description: '형식 문제, 공고 키워드 비교, 보완 제안' },
+      { order: '02', title: '수정 문서 초안', description: '성과 문장, 커버레터, 면접 답변 등 요청한 작업의 초안' },
+    ],
+    postRunChecklist: [
+      '수치, 직책, 사용 기술이 실제 경험과 같은지 한 줄씩 확인합니다.',
+      '매칭 점수는 참고값으로만 보고 지원처의 지정 양식을 우선합니다.',
+    ],
+    tips: [
+      '전체 설치 후 스킬이 많아 헷갈리면 요청에 스킬 이름(`resume-ats-optimizer` 등)을 적으세요.',
+    ],
+    cautions: '`resume-ats-optimizer`의 "이력서 75%가 ATS에서 걸러진다" 같은 통계와 README의 성과 수치는 원본의 주장이며 알콕이 확인한 값이 아닙니다. `resume-quantifier`는 정확한 수치가 없을 때 추정하는 방법을 포함하므로, 근거를 설명할 수 없는 추정치는 이력서에 넣지 마세요.',
+    faq: [
+      {
+        question: 'Claude Code의 /plugin 명령으로 설치하나요?',
+        answer: '원본 README가 안내하는 방법은 skills CLI, 폴더 복사, 파일 내려받기입니다. 플러그인 마켓플레이스 설치 방법은 안내되어 있지 않습니다.',
+      },
+      {
+        question: '스킬은 몇 개인가요?',
+        answer: 'README 표에는 20개가 소개되어 있고, 확인 시점의 `skills/` 폴더에는 지원서 입력란 작성과 콜드 메일 스킬을 포함해 22개가 있었습니다.',
+      },
+    ],
+    fileStructure: ['skills/<skill-name>/SKILL.md', 'README.md', 'LICENSE'],
+    skillMdPreview: `# ResumeSkills (skills/)
+resume-ats-optimizer, resume-bullet-writer, resume-tailor, cover-letter-generator,
+linkedin-profile-optimizer, interview-prep-generator, salary-negotiation-prep, ...`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 서류 점검하기',
+      description: '이력서와 공고를 붙여넣고 "형식 문제, 빠진 요건, 근거가 약한 문장을 나눠 점검해줘. 없는 경험과 수치는 만들지 마"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
+  },
+  {
+    slug: 'mcp-workopia',
+    title: 'Workopia MCP (채용공고 검색·이력서 맞춤화 원격 MCP)',
+    summary:
+      'AI 대화창에서 채용공고를 검색하고 상세를 확인한 뒤 공고에 맞춘 이력서와 커버레터를 만드는 원격 MCP 서버입니다. 무료 Workopia 계정 로그인이 필요합니다.',
+    sourceUrl: WORKOPIA_REPO,
+    sourceName: 'Workopia',
+    domains: ['career', 'research', 'docs-reports'],
+    aiUses: ['search-analysis', 'writing-summary', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', 'mcp', '취업·이직', '채용공고검색'],
+    skillKind: SkillKind.MCP,
+    skillSlug: 'workopia',
+    authorName: 'HERAAI PTY LLC',
+    license: 'MIT',
+    repositoryUrl: WORKOPIA_REPO,
+    sourceFileUrl: `${WORKOPIA_REPO}/blob/main/README.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Claude Desktop', 'Cursor', 'Windsurf', 'Codex'],
+    overview:
+      'Workopia가 운영하는 원격 MCP 서버에 연결해 공고 검색(`job_tool`), 상세 조회(`job_detail_tool`), 이력서 맞춤화(`tailor_resume_tool`), 커버레터(`cover_letter_tool`), 지원 현황 대시보드(`dashboard_tool`)를 씁니다. 원본은 90개국 이상의 기업 채용 페이지와 ATS 피드(Lever, Greenhouse, Workday)를 검색한다고 설명합니다. 한국 공고의 포함 범위는 원본에 명시되어 있지 않아 알콕도 확인하지 못했습니다. 이력서와 커버레터 생성에는 내가 쓰는 AI의 모델이 사용됩니다.',
+    useCases: [
+      '외국계·해외 채용공고를 조건별로 검색하고 요건을 비교할 때',
+      '관심 공고의 상세 내용을 바탕으로 영문 이력서와 커버레터 초안을 만들 때',
+      '저장하거나 지원한 공고를 대시보드에서 모아 볼 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '채용 사이트에서 공고를 찾아 복사한 뒤 AI에게 다시 붙여넣는다.',
+        '어떤 공고에 어떤 이력서를 썼는지 따로 정리한다.',
+      ],
+      afterItems: [
+        '대화 안에서 공고 검색과 상세 확인, 서류 초안 작성이 이어진다.',
+        '저장·지원한 공고와 이력서를 Workopia 대시보드에서 확인한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: 'MCP 서버 등록', description: '`https://workopia.io/api/mcp-jobs`를 Streamable HTTP MCP 서버로 등록합니다.', badge: 'MCP' },
+      { step: 2, title: 'OAuth 로그인', description: '처음 도구를 호출하면 브라우저에서 이메일 코드, Google, LinkedIn, GitHub 중 하나로 로그인합니다.' },
+      { step: 3, title: '검색과 서류 작성', description: '직무·지역 조건으로 검색한 뒤 선택한 공고에 맞춘 초안을 요청합니다.' },
+    ],
+    prerequisites: [
+      { name: '원격 MCP를 지원하는 AI 클라이언트', required: true, description: 'OAuth 방식의 Streamable HTTP MCP를 연결할 수 있어야 합니다.' },
+      { name: '무료 Workopia 계정', required: true, description: '검색을 포함한 모든 도구에 로그인이 필요합니다. API 키는 없습니다.' },
+    ],
+    installPrompt:
+      'https://github.com/workopia/workopia-mcp 의 README를 확인하고 Workopia MCP를 연결해줘. 로그인 때 어떤 정보가 계정에 기록되는지도 알려줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code (플러그인)',
+        steps: [
+          '`/plugin marketplace add workopia/workopia-mcp`를 실행합니다.',
+          '`/plugin install workopia-jobs`로 설치합니다.',
+          '도구를 처음 사용할 때 열리는 브라우저에서 로그인합니다.',
+        ],
+        invokeExample: 'Workopia에서 싱가포르의 백엔드 개발자 공고를 찾아줘.',
+      },
+      {
+        environment: 'cursor',
+        label: 'Cursor',
+        steps: ['`.cursor/mcp.json`의 `mcpServers`에 `workopia` 항목으로 URL `https://workopia.io/api/mcp-jobs`를 추가합니다.'],
+      },
+    ],
+    examplePrompts: [
+      { label: '공고 검색', prompt: 'Workopia에서 서울 지역의 프로덕트 매니저 공고를 검색해줘. 결과가 없거나 적으면 그대로 알려줘.' },
+      { label: '공고 맞춤 이력서', prompt: '방금 고른 공고에 맞춰 내 영문 이력서를 조정해줘. 내가 주지 않은 경험은 추가하지 마.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '공고 목록과 상세', description: '검색된 공고와 급여·요건·기술·회사 정보(원문에 있는 범위)' },
+      { order: '02', title: '맞춤 서류 초안', description: '공고에 맞춘 이력서와 커버레터' },
+    ],
+    postRunChecklist: [
+      '지원 전에 채용 회사의 공식 페이지에서 공고가 유효한지 확인합니다.',
+      '맞춤 이력서에 실제와 다른 경험이나 수치가 없는지 확인합니다.',
+    ],
+    tips: [
+      '국내 공고가 목적이라면 먼저 검색해 결과를 확인하고, 국내 채용 플랫폼 검색을 함께 사용하세요.',
+    ],
+    cautions: '원본에 따르면 검색, 조회, 저장, 지원, 이력서 작업 기록이 Workopia 프로필에 연결될 수 있고, 이력서 내용은 Workopia 개인정보처리방침(https://workopia.io/privacy)에 따라 처리됩니다. MIT 라이선스는 공개 저장소에 적용되며 검색 서버는 Workopia가 운영하는 서비스입니다. 원본은 "출시 시점 무료"라고 안내하므로 요금과 한도는 바뀔 수 있습니다.',
+    faq: [
+      {
+        question: '로그인 없이 검색만 할 수 있나요?',
+        answer: '아니요. 원본 README 기준으로 검색을 포함한 모든 도구에 무료 Workopia 로그인이 필요합니다.',
+      },
+    ],
+    fileStructure: ['.claude-plugin/plugin.json', 'plugins/workopia-jobs/.mcp.json', 'bin/run.js', 'README.md'],
+    skillMdPreview: `{
+  "mcpServers": {
+    "workopia": { "type": "http", "url": "https://workopia.io/api/mcp-jobs" }
+  }
+}`,
+    webAlternative: {
+      title: '설치 없이 채용공고를 직접 붙여넣어 맞춤화하기',
+      description: '채용 사이트에서 찾은 공고와 이력서를 Claude나 ChatGPT에 붙여넣고 요건 비교와 맞춤 초안을 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt', 'cursor'],
+  },
+  {
+    slug: 'skill-resume-builder-harvard',
+    title: 'Resume Builder (XYZ·STAR 기반 ATS 이력서 제작)',
+    summary:
+      '경력과 업무 맥락을 질문으로 수집한 뒤 XYZ·STAR 방식의 성과 문장과 한 단 구성의 이력서를 만드는 MIT 스킬입니다. 원본은 영어·스페인어 이력서를 대상으로 합니다.',
+    sourceUrl: RESUME_BUILDER_REPO,
+    sourceName: 'dabydat',
+    domains: ['career', 'docs-reports'],
+    aiUses: ['writing-summary'],
+    tags: ['에이전트-스킬-mcp', '취업·이직', '이력서점검', 'claude-skills'],
+    skillKind: SkillKind.SKILL,
+    skillSlug: 'resume-builder',
+    authorName: 'dabydat',
+    license: 'MIT',
+    repositoryUrl: RESUME_BUILDER_REPO,
+    sourceFileUrl: `${RESUME_BUILDER_REPO}/blob/master/skill/SKILL.md`,
+    executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude.ai', 'Claude Code'],
+    overview:
+      '이력서를 새로 만들거나 고치고, 공고에 맞추고, 검토하는 요청을 다루는 스킬입니다. 작성 전에 회사의 산업, 만든 시스템, 사용자, 업무 영향처럼 경력의 맥락을 먼저 묻습니다. 형식·성과 문장·ATS 키워드·흔한 실수를 정리한 참고 문서 4개가 함께 있습니다. 작성자는 Harvard Career Services 안내와 r/EngineeringResumes 위키 등을 참고했다고 밝히며, 해당 기관이 만들거나 인증한 스킬은 아닙니다. 원본은 영어·스페인어 이력서 중심이고 국문 이력서 기준은 없습니다.',
+    useCases: [
+      '개발 직군의 영문 이력서를 처음부터 만들 때',
+      '"웹 서비스를 개발함" 같은 문장을 도메인·기술·영향이 보이는 문장으로 고칠 때',
+      '제출 전에 형식, 문장, 링크를 체크리스트로 검토할 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '담당 업무만 나열해 어떤 시스템에서 무슨 변화를 만들었는지 보이지 않는다.',
+        '디자인 요소가 많은 양식이 채용 시스템에서 제대로 읽히는지 알 수 없다.',
+      ],
+      afterItems: [
+        '경력마다 산업과 시스템 맥락, 사용 기술, 결과가 드러나는 문장을 얻는다.',
+        '한 단 구성의 형식 기준과 텍스트 추출 확인 항목으로 점검한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '정보 수집', description: '경력, 업무 도메인, 기술, 학력, 지원 시장과 직무를 질문에 답해 전달합니다.' },
+      { step: 2, title: '구조와 문장 작성', description: '직무에 맞는 섹션 순서를 정하고 XYZ 공식으로 성과 문장을 씁니다.' },
+      { step: 3, title: '문서 생성과 점검', description: '원본 절차는 DOCX를 만들고 PDF로 변환한 뒤 텍스트 추출과 쪽수를 확인합니다.' },
+    ],
+    prerequisites: [
+      { name: '경력 정보', required: true, description: '회사별 기간, 역할, 만든 시스템, 확인 가능한 성과를 준비합니다.' },
+      { name: 'DOCX 작성 스킬과 LibreOffice·Poppler', required: false, description: '원본의 DOCX·PDF 생성 절차는 `docx` 스킬, LibreOffice 변환, `pdftotext` 확인을 전제로 합니다. 문장 검토만 할 때는 필요하지 않습니다.' },
+    ],
+    installPrompt:
+      'https://github.com/dabydat/resume-builder-skill 저장소의 skill 폴더를 resume-builder 스킬로 설치해줘.',
+    installGuides: [
+      {
+        environment: 'claude-web',
+        label: 'Claude.ai',
+        steps: ['저장소의 `resume-builder.skill` 파일을 내려받아 내용을 확인합니다.', 'Claude.ai 설정의 Skills 화면에서 업로드합니다.'],
+        invokeExample: '내 영문 이력서를 검토해줘.',
+      },
+      {
+        environment: 'claude-code',
+        label: 'Claude Code',
+        steps: [
+          '저장소를 내려받아 `skill/` 폴더(SKILL.md와 references)를 `~/.claude/skills/resume-builder/`로 복사합니다.',
+          '원본 설치 문서의 복제 주소는 자리표시자(`YOUR_USERNAME`)이므로 실제 저장소 주소를 사용합니다.',
+        ],
+        invokeExample: '이 채용공고에 맞춰 내 영문 이력서를 조정해줘.',
+      },
+    ],
+    examplePrompts: [
+      { label: '새 이력서 작성', prompt: '해외 지원용 백엔드 개발자 영문 이력서를 만들고 싶어. 필요한 정보를 먼저 질문해줘. 내가 주지 않은 수치는 만들지 마.' },
+      { label: '기존 이력서 검토', prompt: '첨부한 이력서를 형식, 내용, 제출 전 확인 항목으로 나눠 검토하고 수정 예시를 보여줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '검토 의견과 수정 문장', description: '형식·내용 문제와 맥락·성과를 보강한 문장' },
+      { order: '02', title: '이력서 파일', description: '필요한 도구가 갖춰진 환경에서는 DOCX와 PDF' },
+    ],
+    postRunChecklist: [
+      '성과 수치와 사용 기술이 실제 경험과 같은지 확인합니다.',
+      '생성한 PDF에서 이름과 주요 내용이 텍스트로 선택·복사되는지 확인합니다.',
+    ],
+    tips: [
+      '업무를 설명할 때 산업, 다룬 데이터, 사용자, 사업에 준 영향을 함께 적으면 문장이 구체적이 됩니다.',
+    ],
+    cautions: '참고 문서의 예시에는 사용자 수와 개선율 같은 수치가 들어 있습니다. 예시 수치를 가져다 쓰지 마세요. 쪽수, 섹션 이름, 연락처 기준은 출처마다 다르고 주로 해외 개발 직군 기준이므로 국내 지정 양식과 지원처 안내를 우선하세요.',
+    faq: [
+      {
+        question: '국문 이력서에도 쓸 수 있나요?',
+        answer: '한국어로 요청할 수는 있지만 원본의 언어 지침은 영어와 스페인어뿐입니다. 국문 이력서와 자기소개서의 관행은 직접 확인해야 합니다.',
+      },
+    ],
+    fileStructure: [
+      'skill/SKILL.md',
+      'skill/references/format-and-structure.md',
+      'skill/references/bullet-writing-guide.md',
+      'skill/references/ats-and-keywords.md',
+      'skill/references/common-mistakes.md',
+      'resume-builder.skill',
+    ],
+    skillMdPreview: `---
+name: resume-builder
+description: "Use this skill whenever the user wants to create, improve, optimize, review, or rewrite a resume, CV, ..."
+---
+
+# Resume / CV Builder — Harvard Standards & ATS Best Practices`,
+    webAlternative: {
+      title: '설치 없이 Claude / ChatGPT로 성과 문장 쓰기',
+      description: '경력을 붙여넣고 "각 문장을 무엇을, 어떤 지표로, 어떻게 했는지 보이게 고치고, 정보가 부족하면 질문해줘. 없는 수치는 만들지 마"라고 요청하세요.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['claude', 'chatgpt'],
   },
 ];

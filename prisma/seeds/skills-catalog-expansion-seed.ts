@@ -1530,7 +1530,7 @@ Install skills from any GitHub repo across Claude Code, Cursor, Codex, Antigravi
     sourceUrl: 'https://prompts.chat/',
     sourceName: 'prompts.chat',
     isFeatured: false,
-    domains: ['docs-reports', 'meetings-comms', 'content-design'],
+    domains: ['docs-reports', 'meetings-comms', 'content-design', 'career'],
     aiUses: ['writing-summary', 'search-analysis'],
     tags: ['에이전트-스킬-mcp', 'mcp', '프롬프트라이브러리', 'prompts-chat'],
     skillKind: SkillKind.MCP,
