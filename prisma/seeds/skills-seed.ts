@@ -475,8 +475,8 @@ description: 브랜치 생성, 커밋, Pre-PR 품질 게이트 및 시크릿 스
     title: 'Korean Spell Check (한국어 맞춤법·띄어쓰기 검수 스킬)',
     summary:
       '긴 한국어 문서를 안전하게 분할해 맞춤법·띄어쓰기·표준어 교정 포인트를 원문 대조 표로 정리해 주는 검수 스킬입니다.',
-    sourceUrl: 'https://github.com/anthropics/skills',
-    sourceName: 'K-Skills',
+    sourceUrl: 'https://github.com/NomaDamas/k-skill/tree/main/korean-spell-check',
+    sourceName: 'NomaDamas/k-skill',
     isFeatured: false,
     domains: ['docs-reports', 'meetings-comms'],
     aiUses: ['writing-summary'],
@@ -485,7 +485,7 @@ description: 브랜치 생성, 커밋, Pre-PR 품질 게이트 및 시크릿 스
     skillSlug: 'korean-spell-check',
     authorName: 'K-Skills Community',
     license: 'MIT',
-    repositoryUrl: 'https://github.com/anthropics/skills',
+    repositoryUrl: 'https://github.com/NomaDamas/k-skill/tree/main/korean-spell-check',
     executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
     difficulty: DifficultyLevel.BEGINNER,
     pricingModel: PricingModel.FREE,
@@ -550,17 +550,17 @@ description: 한국어 텍스트의 맞춤법·띄어쓰기를 보수적으로 �
     title: 'HWP/HWPX Document Parser (한글 문서 파싱·변환 스킬)',
     summary:
       '공공기관·국내 기업에서 많이 쓰는 HWP·HWPX 문서를 에이전트가 직접 읽고 JSON·Markdown으로 추출하거나 양식을 분석합니다.',
-    sourceUrl: 'https://github.com/anthropics/skills',
-    sourceName: 'K-Skills',
+    sourceUrl: 'https://github.com/NomaDamas/k-skill/tree/main/hwp',
+    sourceName: 'NomaDamas/k-skill',
     isFeatured: false,
     domains: ['docs-reports', 'research'],
     aiUses: ['writing-summary', 'search-analysis'],
     tags: ['에이전트-스킬-mcp', 'hwp', 'hwpx', '공공문서'],
     skillKind: SkillKind.SKILL,
-    skillSlug: 'hwp-document-parser',
+    skillSlug: 'hwp',
     authorName: 'K-Skills Community',
     license: 'MIT',
-    repositoryUrl: 'https://github.com/anthropics/skills',
+    repositoryUrl: 'https://github.com/NomaDamas/k-skill/tree/main/hwp',
     executionVerification: SkillExecutionVerification.SOURCE_CHECKED,
     difficulty: DifficultyLevel.PRACTICAL,
     pricingModel: PricingModel.FREE,
@@ -606,7 +606,7 @@ description: 한국어 텍스트의 맞춤법·띄어쓰기를 보수적으로 �
     ],
     fileStructure: ['SKILL.md'],
     skillMdPreview: `---
-name: hwp-document-parser
+name: hwp
 description: HWP/HWPX 문서를 Markdown 및 JSON으로 파싱하고 표·양식 필드를 추출합니다.
 ---
 1. HWP/HWPX 파일 구조 확인
