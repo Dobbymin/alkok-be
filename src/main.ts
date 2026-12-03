@@ -29,7 +29,16 @@ export function configureApp(app: INestApplication): void {
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);
+  const isProduction = configService.get<string>('NODE_ENV') === 'production';
+  if (isProduction && allowedOrigins.length === 0) {
+    throw new Error('CORS_ORIGINS must be set in production');
+  }
 
+  // 운영은 단일 Nginx 프록시 뒤: X-Forwarded-For의 마지막 홉을 클라이언트 IP로 사용
+  (app.getHttpAdapter().getInstance() as { set(key: string, value: unknown): void }).set(
+    'trust proxy',
+    1,
+  );
   app.use(cookieParser());
   app.use(helmet());
   app.enableCors({
@@ -60,7 +69,7 @@ export function configureApp(app: INestApplication): void {
     }),
   );
 
-  if (configService.get<string>('NODE_ENV') !== 'production') {
+  if (!isProduction) {
     const document = buildSwaggerDocument(app);
     SwaggerModule.setup('api-docs', app, document, {
       jsonDocumentUrl: 'api-docs-json',
