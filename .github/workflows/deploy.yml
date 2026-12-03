@@ -109,6 +109,17 @@ jobs:
           else
             echo "BE_IMAGE_TAG=${NEW_TAG}" >> .env
           fi
+
+          # 현재·직전 태그만 남기고 정리. 실패해도 배포는 성공으로 둔다.
+          IMAGE_REPO=ghcr.io/dobbymin/alkok-be
+          for image in \$(docker images "\${IMAGE_REPO}" --format '{{.Repository}}:{{.Tag}}' </dev/null || true); do
+            case "\$image" in
+              "\${IMAGE_REPO}:${NEW_TAG}"|"\${IMAGE_REPO}:\${PREV_TAG:-latest}") ;;
+              *) docker rmi "\$image" </dev/null || true ;;
+            esac
+          done
+          docker image prune -f </dev/null || true
+          docker builder prune -f </dev/null || true
           EOF
           SSH_STATUS=$?
           set -e
