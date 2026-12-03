@@ -471,6 +471,245 @@ description: 브랜치 생성, 커밋, Pre-PR 품질 게이트 및 시크릿 스
     compatibleToolSlugs: ['cursor', 'claude'],
   },
   {
+    slug: 'plugin-github-convention',
+    title: 'github-convention (이슈 중심 GitHub 워크플로 플러그인)',
+    summary:
+      '저장소의 기존 컨벤션을 유지하면서 이슈 기획부터 브랜치·커밋·PR, CI 분류, 충돌 해결과 자동 머지까지 이슈 중심 GitHub 워크플로를 적용하는 플러그인입니다.',
+    sourceUrl: 'https://github.com/Dobbymin/github-convention',
+    sourceName: 'github-convention',
+    isFeatured: true,
+    domains: ['docs-reports', 'planning-slides'],
+    aiUses: ['automation-workflow'],
+    tags: ['에이전트-스킬-mcp', '플러그인', 'git', 'github', 'pr자동화', '이슈관리', '시크릿스캔'],
+    skillKind: SkillKind.PLUGIN,
+    skillSlug: 'github-convention',
+    authorName: 'Dobbymin',
+    license: 'MIT',
+    repositoryUrl: 'https://github.com/Dobbymin/github-convention',
+    executionVerification: SkillExecutionVerification.VERIFIED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'Gemini CLI'],
+    overview:
+      '별도 빌드나 npm 패키지 설치 없이 마크다운 스킬 6개, 서브에이전트 3개, 슬래시 커맨드 5개, 경량 Node 훅으로 동작합니다. 모든 Git·GitHub 변경 작업은 메인 에이전트(오케스트레이터)가 맡고, 병렬 워커는 격리된 워크트리에서 구현과 테스트만 수행합니다. .github-convention/config.yaml이 없어도 저장소의 .github/ 템플릿, 라벨, CI, 커밋 이력을 읽어 동작합니다.',
+    useCases: [
+      '이슈를 Parent/Sub-issue로 분해하고 승인 후 생성한 뒤, 이슈 번호 기반 브랜치·커밋·PR까지 한 흐름으로 진행하고 싶을 때',
+      'PR을 올린 뒤 충돌 해소, CI 상태 분류, 통과 시 자동 머지까지 안전하게 맡기고 싶을 때',
+      '여러 작업을 격리된 worktree 워커에 병렬로 나누되 Git 변경 권한은 오케스트레이터에만 두고 싶을 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '에이전트가 기본 브랜치에 직접 푸시하거나 --force, --no-verify를 쓰는 실수를 코드로 막을 방법이 없다.',
+        'CI가 실행 중이거나 실패한 상태에서 PR이 머지될 위험이 있다.',
+      ],
+      afterItems: [
+        '안전 훅이 --force 단독 사용, 기본 브랜치 직접 푸시, --no-verify, 스테이징된 시크릿 커밋을 차단한다.',
+        'CI 상태를 6가지(FAIL > PENDING > UNKNOWN > UNAVAILABLE > PASS > NO_TESTS)로 분류해 PASS·NO_TESTS·UNAVAILABLE에서만 자동 머지하고 PENDING에서는 항상 대기한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '이슈 기획', description: 'issue-planning 스킬이 저장소 컨벤션을 분석해 Parent/Sub-issue와 Blocked by DAG를 만들고 승인 후 이슈를 생성합니다.' },
+      { step: 2, title: '구현 및 병렬 실행', description: 'parallel-execution 스킬이 단독/순차/병렬 모드를 고르고, 병렬 워커는 격리된 worktree에서 구현·테스트만 수행합니다.' },
+      { step: 3, title: '브랜치·커밋·PR', description: 'git-pr-workflow 스킬이 단위 커밋과 PR 전 7단계 검증을 거쳐 PR을 생성합니다.' },
+      { step: 4, title: '리뷰·CI 루프와 머지', description: 'review-ci-loop 스킬이 리뷰 코멘트와 CI 실패를 분류·재시도하고, 충돌을 해소한 뒤 CI 통과 시 github.merge_method(기본 squash)로 머지합니다.' },
+      { step: 5, title: '릴리스와 복구', description: 'release-and-recovery 스킬이 시크릿 스캔, 배포 헬스체크, SemVer 릴리스, 중단 상태 복구를 담당합니다.' },
+    ],
+    prerequisites: [
+      { name: 'Git & GitHub CLI (gh)', required: true, description: '로컬 Git 저장소와 인증된 gh CLI가 필요합니다.' },
+      { name: 'Node.js 22 이상', required: true, description: '훅과 설치 스크립트가 Node.js 22+ 표준 라이브러리만으로 동작합니다.' },
+      { name: '.github-convention/config.yaml', required: false, description: '병렬 워커 상한, 머지 방식, 세션 컨텍스트 모드 등 프로젝트별 예외가 필요할 때만 추가합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Dobbymin/github-convention 플러그인을 설치하고 현재 저장소에서 /gh-doctor로 점검해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code 마켓플레이스',
+        steps: ['아래 명령으로 플러그인을 설치합니다.', '/gh-doctor로 git, gh auth, 기본 브랜치, 템플릿 상태를 점검합니다.'],
+        command: '/plugin install github-convention --marketplace Dobbymin/github-convention',
+        invokeExample: '/gh-plan 로그인 세션 유지 기능을 이슈로 나눠줘.',
+      },
+      {
+        environment: 'shell',
+        label: '셸 스크립트로 스킬만 설치',
+        steps: ['저장소를 클론합니다.', '--dry-run으로 예상 작업을 확인한 뒤 설치합니다.'],
+        command: './install.sh --scope project',
+      },
+    ],
+    examplePrompts: [
+      { label: '이슈 기획', prompt: '/gh-plan 이 기능을 Parent/Sub-issue로 나눠서 초안 보여줘.' },
+      { label: 'PR 생성', prompt: '/gh-pr 품질 게이트와 시크릿 스캔 통과 확인하고 PR 올려줘.' },
+      { label: '리뷰·CI 대응', prompt: '/gh-review 리뷰 코멘트 분류하고 실패한 CI 점검해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: '이슈 초안과 생성된 이슈', description: '승인 후 생성된 Parent/Sub-issue와 의존 관계' },
+      { order: '02', title: 'PR URL', description: '이슈 닫기 키워드와 셀프리뷰가 반영된 Pull Request' },
+      { order: '03', title: 'CI 분류 및 머지 결과', description: '6상태 CI 분류 결과와 머지 여부' },
+    ],
+    postRunChecklist: [
+      '/gh-status로 GitHub 상태와 로컬 worktree·상태 파일이 일치하는지 확인합니다.',
+      '자동 머지를 원하지 않으면 config.yaml에서 github.auto_merge_on_ci_pass: false로 설정합니다.',
+    ],
+    tips: ['dev-principles와 함께 설치하면 Git·PR은 github-convention이, 코드 설계·Rule ID 리뷰는 dev-principles가 맡도록 책임이 나뉩니다.'],
+    cautions: '이슈·태그·릴리스 생성 같은 원격 쓰기는 사용자 승인 절차를 거칩니다. 승인 없이 진행되도록 설정을 바꾸지 마세요.',
+    faq: [
+      { question: '설정 파일이 꼭 필요한가요?', answer: '아닙니다. Zero-Config로 .github/ 템플릿, 라벨, CI, 커밋 이력을 읽어 동작하며, 예외가 필요할 때만 config.yaml을 추가합니다.' },
+      { question: 'dev-principles 없이도 동작하나요?', answer: '네. 단독으로 동작하며, 함께 설치해도 서로의 파일을 수정하거나 직접 의존하지 않습니다.' },
+    ],
+    fileStructure: [
+      'skills/using-github-convention/SKILL.md',
+      'skills/issue-planning/SKILL.md',
+      'skills/parallel-execution/SKILL.md',
+      'skills/git-pr-workflow/SKILL.md',
+      'skills/review-ci-loop/SKILL.md',
+      'skills/release-and-recovery/SKILL.md',
+      'agents/repo-analyzer.md',
+      'agents/task-worker.md',
+      'agents/pr-reviewer.md',
+      'commands/gh-plan.md',
+      'commands/gh-pr.md',
+      'commands/gh-review.md',
+      'commands/gh-status.md',
+      'commands/gh-doctor.md',
+      'hooks/session-start.mjs',
+      'hooks/guard-bash.mjs',
+    ],
+    skillMdPreview: `---
+name: using-github-convention
+description: Use at the start of GitHub workflow tasks to route to the right github-convention skill and apply core language and approval invariants.
+---
+
+# Using GitHub Convention
+
+You are the Main Agent / Orchestrator unless explicitly assigned a scoped worker task. Keep workflows Issue-centric, preserve existing repository conventions, and never infer user approval.`,
+    webAlternative: {
+      title: '웹 GitHub에서 템플릿과 브랜치 보호로 대체하기',
+      description: '에이전트 없이도 .github/ 이슈·PR 템플릿과 기본 브랜치 보호 규칙, 필수 CI 체크를 설정하면 같은 원칙을 일부 유지할 수 있습니다.',
+      recommendedTools: ['chatgpt', 'claude'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['cursor', 'claude'],
+  },
+  {
+    slug: 'plugin-dev-principles',
+    title: 'dev-principles (Rule ID 기반 개발 원칙 플러그인)',
+    summary:
+      'TypeScript, React, Next.js 중심 개발 원칙을 58개 Rule ID와 opt-in 아키텍처 프리셋, 읽기 전용 리뷰어 에이전트로 제공하는 플러그인입니다.',
+    sourceUrl: 'https://github.com/Dobbymin/dev-principles',
+    sourceName: 'dev-principles',
+    isFeatured: true,
+    domains: ['docs-reports', 'research'],
+    aiUses: ['search-analysis', 'automation-workflow'],
+    tags: ['에이전트-스킬-mcp', '플러그인', '프론트엔드', 'react'],
+    skillKind: SkillKind.PLUGIN,
+    skillSlug: 'dev-principles',
+    authorName: 'Dobbymin',
+    license: 'MIT',
+    repositoryUrl: 'https://github.com/Dobbymin/dev-principles',
+    executionVerification: SkillExecutionVerification.VERIFIED,
+    difficulty: DifficultyLevel.PRACTICAL,
+    pricingModel: PricingModel.FREE,
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'Gemini CLI'],
+    overview:
+      '프론트엔드 및 범용 소프트웨어 개발 원칙을 58개 Rule ID 체계(AI-*, CC-*, TS-*, SOC-*, DQ-*, SEC-*, TEST-*, PERF-*, A11Y-*, DEP-*)와 opt-in 아키텍처 프리셋(feature-based, fsd, next-app-router)으로 제공합니다. 빌드나 외부 npm 패키지 없이 마크다운 스킬, 읽기 전용 서브에이전트, 슬래시 커맨드, SessionStart 훅, 무의존성 Node 22+ 정적 검사기로 동작하며, 특정 폴더 구조를 강제하지 않고 기존 저장소 컨벤션을 존중합니다.',
+    useCases: [
+      '신규 기능을 적응형 Track S/M/L 워크플로로 설계·구현하고 싶을 때',
+      'PR이나 파일을 Rule ID 기준으로 일반 원칙·아키텍처·보안 관점에서 나눠 감사하고 싶을 때',
+      '특정 Rule ID의 Why와 Before/After 예시를 바로 확인하고 싶을 때',
+    ],
+    beforeAfter: {
+      beforeItems: [
+        '리뷰 지적이 사람마다 달라 어떤 원칙을 어겼는지 근거를 남기기 어렵다.',
+        'FSD 같은 폴더 구조를 일괄 강제하면 기존 저장소 컨벤션과 충돌한다.',
+      ],
+      afterItems: [
+        '위반 사항을 Rule ID로 보고하고 /dp-explain으로 강도·예외·Why·Before/After를 조회한다.',
+        '아키텍처 프리셋은 opt-in이며, 충돌 시 기존 프로젝트 규칙을 유지하고 [Conflict]로 보고한다.',
+      ],
+    },
+    workflowSteps: [
+      { step: 1, title: '구조 사전 분석', description: 'structure-analyzer가 저장소 구조·버전·도구·프리셋·충돌을 읽기 전용으로 탐색합니다.' },
+      { step: 2, title: '설계·구현', description: '/dp-design이 적응형 Track S/M/L 기반으로 신규 기능을 설계·구현합니다.' },
+      { step: 3, title: '정적 검사', description: '/dp-check가 무의존성 정적 검사기를 실행하고 위반 사항을 요약합니다.' },
+      { step: 4, title: '전문 리뷰어 감사', description: '/dp-review가 principles-reviewer, architecture-reviewer, security-reviewer로 PR/파일을 읽기 전용 감사합니다.' },
+    ],
+    prerequisites: [
+      { name: 'Node.js 22 이상', required: true, description: '정적 검사기와 CLI(bin/dev-principles.mjs)가 Node.js 22+에서 외부 패키지 없이 동작합니다.' },
+      { name: '.dev-principles.yaml', required: false, description: '아키텍처 프리셋, Context7 MCP 정책, Rule ID별 강도, ignore 경로를 지정할 때 추가합니다.' },
+    ],
+    installPrompt:
+      'https://github.com/Dobbymin/dev-principles 플러그인을 설치하고 /dp-doctor로 현재 저장소 설정을 진단해줘.',
+    installGuides: [
+      {
+        environment: 'claude-code',
+        label: 'Claude Code 마켓플레이스',
+        steps: ['아래 명령으로 플러그인을 설치합니다.', '/dp-init으로 저장소 구조를 감지해 .dev-principles.yaml을 미리 봅니다.'],
+        command: '/plugin install dev-principles --marketplace Dobbymin/dev-principles',
+        invokeExample: '/dp-review 이번 PR 변경분을 Rule ID 기준으로 감사해줘.',
+      },
+      {
+        environment: 'shell',
+        label: '셸 스크립트로 스킬만 설치',
+        steps: ['저장소를 클론합니다.', '--dry-run으로 변경 예정 대상을 확인한 뒤 설치합니다.'],
+        command: './install.sh --scope project',
+      },
+    ],
+    examplePrompts: [
+      { label: '원칙 감사', prompt: '/dp-review 변경된 파일을 원칙·아키텍처·보안 관점으로 감사해줘.' },
+      { label: 'Rule 설명', prompt: '/dp-explain SEC-01' },
+      { label: '리팩터링', prompt: '/dp-refactor 동작 기준선 확보 후 이 모듈의 관심사를 분리해줘.' },
+    ],
+    expectedOutputs: [
+      { order: '01', title: 'Rule ID별 위반 리포트', description: '정적 검사기와 리뷰어가 찾은 위반 사항과 근거 Rule ID' },
+      { order: '02', title: '[Conflict] 보고', description: '프로젝트 기존 규칙과 충돌하는 Rule ID와 유지 사유' },
+    ],
+    postRunChecklist: [
+      '/dp-doctor로 설정 스키마와 보안 불변(DQ-04, SEC-01, SEC-02), 로컬 규칙 충돌을 확인합니다.',
+      '규칙 개선이 필요하면 /dp-propose로 제안서만 만들고 승인 전에는 수정하지 않습니다.',
+    ],
+    tips: ['github-convention과 함께 설치하면 상호 축약 모드로 전환되어 Git/PR 컨텍스트 중복이 줄어듭니다.'],
+    cautions: '우선순위는 안전·보안 불변(SEC-01/SEC-02/DQ-04) > 프로젝트 설정·공식 규칙 > 사용자 전역 설정 > dev-principles 기본값입니다.',
+    faq: [
+      { question: 'FSD 구조를 강제하나요?', answer: '아닙니다. 아키텍처 프리셋(feature-based, fsd, next-app-router)은 opt-in이며 기본값은 auto입니다.' },
+      { question: '리뷰어 에이전트가 코드를 수정하나요?', answer: '아닙니다. structure-analyzer와 세 리뷰어는 모두 읽기 전용입니다.' },
+    ],
+    fileStructure: [
+      'skills/dev-principles/SKILL.md',
+      'skills/dev-principles/references/',
+      'agents/structure-analyzer.md',
+      'agents/principles-reviewer.md',
+      'agents/architecture-reviewer.md',
+      'agents/security-reviewer.md',
+      'commands/dp-design.md',
+      'commands/dp-refactor.md',
+      'commands/dp-review.md',
+      'commands/dp-check.md',
+      'commands/dp-init.md',
+      'commands/dp-doctor.md',
+      'commands/dp-explain.md',
+      'commands/dp-propose.md',
+      'bin/dev-principles.mjs',
+    ],
+    skillMdPreview: `---
+name: dev-principles
+description: >
+  Use when designing, implementing, refactoring, or auditing TypeScript, React, Next.js, or general
+  engineering code. Applies Rule-ID principles (AI-*, CC-*, TS-*, SOC-*, DQ-*, SEC-*, TEST-*, PERF-*,
+  A11Y-*, DEP-*), opt-in architecture presets, adaptive Track S/M/L workflows, and Context7 MCP lookup.
+---
+
+# dev-principles
+
+실무 개발 원칙을 Rule ID 체계와 opt-in 아키텍처 프리셋으로 적용한다.`,
+    webAlternative: {
+      title: '웹 AI에 Rule ID 체크리스트로 리뷰 요청하기',
+      description: '설치 없이 웹 AI 대화창에 변경 코드를 붙여넣고 "타입 안전성, 관심사 분리, 보안(시크릿·XSS), 테스트, 접근성 관점으로 근거와 함께 지적해줘"라고 요청하면 일부를 따라 할 수 있습니다.',
+      recommendedTools: ['claude', 'chatgpt'],
+    },
+    toc: DEFAULT_SKILL_TOC,
+    compatibleToolSlugs: ['cursor', 'claude'],
+  },
+  {
     slug: 'skill-korean-spell-check',
     title: 'Korean Spell Check (한국어 맞춤법·띄어쓰기 검수 스킬)',
     summary:
