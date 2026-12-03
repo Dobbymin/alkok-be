@@ -42,6 +42,7 @@ async function main() {
       slug: true,
       sourceUrl: true,
       toolDetail: { select: { officialUrl: true } },
+      skillDetail: { select: { repositoryUrl: true, sourceFileUrl: true } },
     },
   });
 
@@ -49,6 +50,8 @@ async function main() {
   for (const row of contents) {
     if (row.sourceUrl) urlSet.add(row.sourceUrl);
     if (row.toolDetail?.officialUrl) urlSet.add(row.toolDetail.officialUrl);
+    if (row.skillDetail?.repositoryUrl) urlSet.add(row.skillDetail.repositoryUrl);
+    if (row.skillDetail?.sourceFileUrl) urlSet.add(row.skillDetail.sourceFileUrl);
   }
 
   const urls = [...urlSet];

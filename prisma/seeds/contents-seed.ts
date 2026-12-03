@@ -97,7 +97,7 @@ interface SeedNewsInput {
   daysAgo: number;
 }
 
-const SEED_TOOLS: SeedToolInput[] = [
+export const SEED_TOOLS: SeedToolInput[] = [
   {
     slug: 'chatgpt',
     title: 'ChatGPT',
@@ -587,7 +587,7 @@ const SEED_TOOLS: SeedToolInput[] = [
   },
 ];
 
-const SEED_GUIDES: SeedGuideInput[] = [
+export const SEED_GUIDES: SeedGuideInput[] = [
   // 1. docs-reports (2)
   {
     slug: 'guide-weekly-report-automation',
@@ -1423,7 +1423,7 @@ const SEED_GUIDES: SeedGuideInput[] = [
   },
 ];
 
-const SEED_NEWS: SeedNewsInput[] = [
+export const SEED_NEWS: SeedNewsInput[] = [
   {
     slug: 'news-openai-enterprise-workflow-update',
     title: 'OpenAI, 업무용 문서·파일 분석 및 팀 협업 워크스페이스 기능 확대',
@@ -1646,7 +1646,7 @@ const SEED_NEWS: SeedNewsInput[] = [
   },
 ];
 
-async function refreshSearchVector(client: PrismaClient, contentId: string): Promise<void> {
+export async function refreshSearchVector(client: PrismaClient, contentId: string): Promise<void> {
   await client.$executeRaw`
     UPDATE contents c
     SET search_vector = (
@@ -1669,7 +1669,8 @@ async function refreshSearchVector(client: PrismaClient, contentId: string): Pro
           'simple',
           coalesce((SELECT gd.markdown_body FROM guide_details gd WHERE gd.content_id = c.id), '') || ' ' ||
           coalesce((SELECT array_to_string(td.strengths, ' ') FROM tool_details td WHERE td.content_id = c.id), '') || ' ' ||
-          coalesce((SELECT nd.work_impact FROM news_details nd WHERE nd.content_id = c.id), '')
+          coalesce((SELECT nd.work_impact FROM news_details nd WHERE nd.content_id = c.id), '') || ' ' ||
+          coalesce((SELECT sd.overview || ' ' || sd.skill_slug || ' ' || sd.author_name || ' ' || array_to_string(sd.compatible_agents, ' ') || ' ' || array_to_string(sd.use_cases, ' ') FROM skill_details sd WHERE sd.content_id = c.id), '')
         ),
         'C'
       )
@@ -1678,13 +1679,23 @@ async function refreshSearchVector(client: PrismaClient, contentId: string): Pro
   `;
 }
 
-function toTagSlug(name: string): string {
+export function toTagSlug(name: string): string {
   return name
     .trim()
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9가-힣_-]/g, '');
 }
+
+export const CANONICAL_TAG_NAMES: ReadonlyMap<string, string> = new Map([
+  ['에이전트-스킬-mcp', '에이전트·스킬·MCP'],
+  ['mcp', 'MCP'],
+  ['ai-에이전트', 'AI 에이전트'],
+  ['claude-skills', 'Claude Skills'],
+  ['웹-대안-비교', '웹 대안 비교'],
+  ['취업이직', '취업·이직'],
+  ['prd', 'PRD'],
+]);
 
 async function syncCategoriesAndTags(
   client: PrismaClient,
@@ -1709,13 +1720,16 @@ async function syncCategoriesAndTags(
   }
 
   await client.contentTag.deleteMany({ where: { contentId } });
+  const seenTagSlugs = new Set<string>();
   for (const name of tagNames) {
     const slug = toTagSlug(name);
-    if (!slug) continue;
+    if (!slug || seenTagSlugs.has(slug)) continue;
+    seenTagSlugs.add(slug);
+    const canonicalName = CANONICAL_TAG_NAMES.get(slug);
     const tag = await client.tag.upsert({
       where: { slug },
-      update: { name },
-      create: { id: uuidv7(), slug, name },
+      update: canonicalName ? { name: canonicalName } : {},
+      create: { id: uuidv7(), slug, name: canonicalName ?? name },
       select: { id: true },
     });
     await client.contentTag.create({

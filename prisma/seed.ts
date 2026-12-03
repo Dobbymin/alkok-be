@@ -80,16 +80,16 @@ const WHITELIST_SOURCES = [
   },
 ];
 
-const TOPIC_TAGS = [
+export const TOPIC_TAGS = [
   { slug: '에이전트-스킬-mcp', name: '에이전트·스킬·MCP' },
   { slug: 'mcp', name: 'MCP' },
   { slug: 'ai-에이전트', name: 'AI 에이전트' },
   { slug: 'claude-skills', name: 'Claude Skills' },
   { slug: '웹-대안-비교', name: '웹 대안 비교' },
-  { slug: '취업·이직', name: '취업·이직' },
+  { slug: '취업이직', name: '취업·이직' },
 ];
 
-const WORK_DOMAIN_CATEGORIES = [
+export const WORK_DOMAIN_CATEGORIES = [
   { slug: 'docs-reports', name: '문서·보고서', sortOrder: 1 },
   { slug: 'meetings-comms', name: '회의·커뮤니케이션', sortOrder: 2 },
   { slug: 'research', name: '리서치·정보조사', sortOrder: 3 },
@@ -99,7 +99,7 @@ const WORK_DOMAIN_CATEGORIES = [
   { slug: 'career', name: '취업·이직', sortOrder: 7 },
 ];
 
-const AI_USE_CATEGORIES = [
+export const AI_USE_CATEGORIES = [
   { slug: 'writing-summary', name: '글쓰기·요약', sortOrder: 1 },
   { slug: 'search-analysis', name: '검색·분석', sortOrder: 2 },
   { slug: 'image-video', name: '이미지·영상', sortOrder: 3 },
@@ -203,6 +203,7 @@ export async function runSeed(client: PrismaClient = prisma): Promise<void> {
   }
 
   await seedContents(client);
+  await client.tag.deleteMany({ where: { slug: '취업·이직', contents: { none: {} } } });
 }
 
 if (require.main === module) {
