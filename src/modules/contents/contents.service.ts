@@ -263,7 +263,7 @@ export class ContentsService {
     return {
       ...this.mapSkillDetail(skill, flags),
       compatibleTools: compatibleTools.map((t) => this.mapToolDetail(t, flags)),
-      relatedSkills: relatedSkills.map((s) => this.mapSummaryWithFlags(s, flags)),
+      relatedSkills: relatedSkills.map((s) => this.mapSkillDetail(s, flags)),
     };
   }
 
