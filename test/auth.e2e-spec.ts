@@ -54,6 +54,24 @@ describe('Auth Integration (e2e against PostgreSQL 17)', () => {
     sentEmails.length = 0;
   });
 
+  it('applies login rate limit per X-Forwarded-For client IP (trust proxy)', async () => {
+    const email = `ratelimit-${Date.now()}@auth-e2e.test`;
+    const login = (ip: string) =>
+      request(app.getHttpServer())
+        .post('/api/v1/auth/login')
+        .set('X-Forwarded-For', ip)
+        .send({ email, password: 'WrongPassword1!' });
+
+    for (let i = 0; i < 10; i++) {
+      await login('203.0.113.10').expect(401);
+    }
+    const limited = await login('203.0.113.10').expect(429);
+    expect(limited.body.errorCode).toBe('RATE_LIMIT_EXCEEDED');
+
+    // 다른 클라이언트 IP는 한도를 공유하지 않는다.
+    await login('203.0.113.20').expect(401);
+  });
+
   it('runs signup -> unverified 403 -> verify -> login -> rotation -> reuse 401 -> password reset', async () => {
     const email = `flow-${Date.now()}@auth-e2e.test`;
     const password = 'Password123!';
