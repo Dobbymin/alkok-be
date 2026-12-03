@@ -82,9 +82,9 @@ describe('OpenAPI, Taxonomies & Admin RBAC/CMS (e2e)', () => {
     await app.close();
   });
 
-  it('returns 11 seeded categories from GET /api/v1/taxonomies', async () => {
+  it('returns 12 seeded categories from GET /api/v1/taxonomies', async () => {
     const res = await request(app.getHttpServer()).get('/api/v1/taxonomies').expect(200);
-    expect(res.body.data.workDomains).toHaveLength(6);
+    expect(res.body.data.workDomains).toHaveLength(7);
     expect(res.body.data.aiUses).toHaveLength(5);
   });
 
