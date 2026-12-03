@@ -362,7 +362,7 @@ describe('2-Pass AI Draft, Admin Inbox & Freshness/Purge Batch (e2e)', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
     expect(detailRes.body.data.publishStatus).toBe(PublishStatus.IN_REVIEW);
-    expect(detailRes.body.data.tags).toContain('에이전트-스킬-mcp');
+    expect(detailRes.body.data.tags).toContain('에이전트·스킬·MCP');
     expect(detailRes.body.data.workImpact).toContain('도입 난이도');
   });
 
