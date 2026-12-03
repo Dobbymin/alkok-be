@@ -353,7 +353,7 @@ description: Use this skill whenever the user wants to create, read, edit, or ma
     isFeatured: false,
     domains: ['docs-reports', 'planning-slides'],
     aiUses: ['writing-summary'],
-    tags: ['에이전트-스킬-mcp', '기획서작성', 'prd', '공동집필'],
+    tags: ['에이전트-스킬-mcp', '기획서작성', 'PRD', '공동집필'],
     skillKind: SkillKind.SKILL,
     skillSlug: 'doc-coauthoring',
     authorName: 'Anthropic',
