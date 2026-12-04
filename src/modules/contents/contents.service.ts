@@ -61,23 +61,6 @@ export class ContentsService {
       tools: toolsRaw.map((t) => this.mapToolDetail(t, flags)),
       news: newsRaw.map((n) => this.mapNewsDetail(n, flags)),
       skills: skillsRaw.map((s) => this.mapSkillDetail(s, flags)),
-      comparisonPresets: [
-        {
-          id: 'free-chatbots',
-          label: 'ChatGPT vs Claude vs Gemini 무료 플랜 비교',
-          slugs: ['chatgpt', 'claude', 'gemini'],
-        },
-        {
-          id: 'research-tools',
-          label: 'Perplexity vs NotebookLM 리서치 비교',
-          slugs: ['perplexity', 'notebooklm'],
-        },
-        {
-          id: 'workplace-docs',
-          label: 'Notion AI vs Microsoft Copilot 문서 업무 비교',
-          slugs: ['notion-ai', 'microsoft-copilot'],
-        },
-      ],
       ...(recentVault
         ? {
             recentVaultItems: recentVault.map((v) => ({
