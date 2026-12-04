@@ -37,6 +37,9 @@ interface SeedToolInput {
   platforms: string[];
   strengths: string[];
   limitations: string[];
+  isAffiliate?: boolean;
+  affiliateUrl?: string;
+  gettingStartedSteps?: Array<{ step: number; title: string; description: string }>;
 }
 
 interface SeedGuideInput {
@@ -584,6 +587,108 @@ export const SEED_TOOLS: SeedToolInput[] = [
     platforms: ['Web', 'Browser Extension'],
     strengths: ['한국어 프롬프트를 둘러보고 저장해 재사용', '모의면접, 1분 자기소개, 자기소개서 개선 프롬프트 등록되어 있음', '브라우저 확장 프로그램 제공'],
     limitations: ['취업 전용 서비스가 아니라 다양한 분야의 프롬프트가 섞인 디렉토리', '사용자 등록 프롬프트라 품질 편차가 있고 검증 여부는 확인되지 않음', '무료 플랜은 저장·비공개 프롬프트 개수 제한'],
+  },
+  {
+    slug: 'pickle',
+    title: '피클 (Pickle)',
+    summary: '전화·주문·예약·친구와의 약속 잡기를 대신 처리하는 개인 AI 에이전트로, 결제나 되돌리기 어려운 작업 전에는 승인을 요청합니다.',
+    sourceUrl: 'https://pickle.com',
+    sourceName: 'Pickle, Inc.',
+    domains: ['meetings-comms'],
+    aiUses: ['automation-workflow'],
+    tags: ['AI에이전트', '예약작업', '작업대행'],
+    toolKind: ToolKind.TOOL,
+    providerName: 'Pickle, Inc.',
+    officialUrl: 'https://pickle.com',
+    isAffiliate: true,
+    affiliateUrl: 'https://pickle.com/i/LRNSLHYSRRR9',
+    pricingModel: PricingModel.FREEMIUM,
+    hasFreePlan: true,
+    pricingSummary: '기본 사용 + 주간 크레딧 유료 플랜(Pro·Max·Ultra, 가격은 앱 안에서 확인)',
+    koreanSupport: KoreanSupportLevel.FULL,
+    platforms: ['iOS', 'Android'],
+    strengths: [
+      '전화·주문·예약·친구와의 약속 잡기를 대신 처리',
+      '결제나 되돌리기 어려운 작업 전에는 사용자 승인 요청',
+      '음성통화로 피클을 불러 작업 지시 가능',
+      '예약 작업을 1회·매일·매주·매월로 반복 실행',
+      '비밀번호·카드를 담는 Vault는 기기 안에서 암호화',
+    ],
+    limitations: [
+      '주간 크레딧을 다 쓰면 예약 작업 실행이 건너뛰어짐',
+      '유료 플랜 가격은 앱 안에서만 공개',
+    ],
+    gettingStartedSteps: [
+      { step: 1, title: '초대 링크로 가입', description: '초대 링크(https://pickle.com/i/LRNSLHYSRRR9)로 앱을 설치하고 가입합니다. 조건은 각 서비스 정책에 따라 바뀔 수 있습니다.' },
+      { step: 2, title: '앱에서 작업 지시', description: '채팅이나 음성통화로 전화·주문·예약 같은 작업을 맡깁니다. 결제 전에는 승인 요청이 옵니다.' },
+      { step: 3, title: '예약 작업 설정', description: '반복할 작업은 예약 작업으로 등록해 1회·매일·매주·매월 실행하게 합니다.' },
+    ],
+  },
+  {
+    slug: 'muse',
+    title: '뮤즈 (Muse from Meta)',
+    summary: '답변 대신 작업을 수행하는 Meta의 개인 AI 에이전트로, 브라우저를 열어 폼을 작성하고 협상까지 진행한 뒤 승인이 필요할 때 알려 줍니다.',
+    sourceUrl: 'https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/',
+    sourceName: 'Meta',
+    domains: ['meetings-comms'],
+    aiUses: ['automation-workflow'],
+    tags: ['AI에이전트', '작업대행', 'WhatsApp'],
+    toolKind: ToolKind.TOOL,
+    providerName: 'Meta',
+    officialUrl: 'https://muse.ai',
+    isAffiliate: true,
+    affiliateUrl: 'https://muse.ai/join',
+    pricingModel: PricingModel.FREEMIUM,
+    hasFreePlan: true,
+    pricingSummary: '대부분 무료, 추가 사용은 구독 플랜(가격 미공개)',
+    koreanSupport: KoreanSupportLevel.PARTIAL,
+    platforms: ['iOS', 'Android', 'Web', 'WhatsApp'],
+    strengths: [
+      '답변이 아니라 작업을 수행: 브라우저 열기·폼 작성·협상',
+      '앱을 닫아도 백그라운드로 진행하고 변경·승인이 필요할 때 알림',
+      'Link by Stripe 일회용 카드로 결제',
+      'WhatsApp에서도 메시지로 지시 가능',
+      '이메일 등 접근 범위를 사용자가 선택',
+    ],
+    limitations: [
+      '공식 출시 지역: 미국 우선, 한국어 공식 지원 미표기(운영자가 국내에서 정상 사용 확인)',
+      '예약 실행 기능 공식 미표기',
+    ],
+    gettingStartedSteps: [
+      { step: 1, title: 'muse.ai/join에서 가입', description: 'https://muse.ai/join 에서 가입합니다.' },
+      { step: 2, title: '48시간 이내 초대 코드 입력', description: '가입 후 48시간 이내에 설정에서 초대 코드 GZMUN2를 입력합니다. 조건은 각 서비스 정책에 따라 바뀔 수 있습니다.' },
+      { step: 3, title: '작업 지시', description: '앱·웹·WhatsApp에서 할 일을 맡기고, 승인 요청 알림이 오면 확인합니다.' },
+    ],
+  },
+  {
+    slug: 'grok-bot',
+    title: 'Grok Bot',
+    summary: 'xAI의 전용 클라우드 컴퓨터에서 상시 동작하는 AI 에이전트로, 앱을 닫아도 브라우저·도구·파일로 작업을 이어 가고 Routines로 반복 실행합니다.',
+    sourceUrl: 'https://docs.grok.com/grok-bot/faq',
+    sourceName: 'xAI',
+    domains: ['meetings-comms', 'research'],
+    aiUses: ['automation-workflow'],
+    tags: ['AI에이전트', 'Routines', '클라우드컴퓨터'],
+    toolKind: ToolKind.TOOL,
+    providerName: 'xAI',
+    officialUrl: 'https://grok.com/product/bot',
+    isAffiliate: false,
+    pricingModel: PricingModel.PAID,
+    hasFreePlan: false,
+    pricingSummary: 'Grok Premium 월 $30 이상 플랜에 포함(Super 월 $100·Ultra 월 $200, 세금 별도, 별도 구독 없음)',
+    koreanSupport: KoreanSupportLevel.PARTIAL,
+    platforms: ['macOS', 'Windows', 'Linux', 'iOS', 'Android'],
+    strengths: [
+      '전용 클라우드 컴퓨터(브라우저·도구·파일)에서 상시 동작, 앱을 닫아도 작업 계속',
+      '커넥터가 없는 사이트도 브라우저로 처리하고 CAPTCHA·신규 로그인은 사용자에게 넘김',
+      'Routines로 일정·이벤트 기반 반복 실행',
+      '브라우저 작업 녹화로 작업 방법 학습',
+      'Meet·Zoom·Teams 회의 참여, X Chat·Slack·Microsoft Teams 연동',
+    ],
+    limitations: [
+      '앱 38개 언어 지원, 한국어 포함 여부 공식 명시 없음',
+      '무료 플랜 없음. 무료 예약 작업은 별도 제품 Grok Automations(https://grok.com/news/grok-automations)',
+    ],
   },
 ];
 
@@ -1421,6 +1526,51 @@ export const SEED_GUIDES: SeedGuideInput[] = [
     cautions: 'NDA와 보안 규정을 먼저 확인하세요. 근로 조건의 법률·세금 해석은 AI 답변으로 확정하지 마세요.',
     recommendedToolSlugs: ['claude', 'chatgpt'],
   },
+  {
+    slug: 'guide-survey-collector-ai-agent',
+    title: 'Survey Collector로 설문을 모아 AI 에이전트(피클·뮤즈·Grok Bot)로 자동 참여하기',
+    summary: '설문을 한곳에 모은 Survey Collector 대시보드의 작업 프롬프트를 AI 에이전트에게 맡겨, 정해진 시각마다 미참여 설문을 내 실제 정보로 진행하게 하는 방법입니다.',
+    sourceUrl: 'https://info.dobbymin.cloud/#/surveys',
+    sourceName: 'Dobbymin',
+    domains: ['research'],
+    aiUses: ['automation-workflow'],
+    tags: ['AI에이전트', '설문참여', '예약작업'],
+    difficulty: DifficultyLevel.PRACTICAL,
+    estimatedMinutes: 15,
+    pricingModel: PricingModel.FREEMIUM,
+    toc: [
+      { id: 'intro', text: '1. Survey Collector 소개', level: 2 },
+      { id: 'how', text: '2. 진행 방법', level: 2 },
+      { id: 'schedule', text: '3. 예약 실행 설정', level: 2 },
+      { id: 'invite', text: '4. 초대장', level: 2 },
+    ],
+    markdownBody: `## 1. Survey Collector 소개\n\n[Survey Collector](https://info.dobbymin.cloud/#/surveys)는 알콕 운영자가 직접 만든 설문 모음 사이트입니다. 흩어진 설문을 한곳에 모으고, 대시보드에 있는 **AI Agent 작업 프롬프트**로 AI 에이전트에게 무엇을 할지 지시합니다.\n\n## 2. 진행 방법\n\n1. 사용할 AI 에이전트(피클·뮤즈·Grok Bot 중 하나)에 가입합니다.\n2. 아래 공통 프롬프트를 에이전트에게 보냅니다. 에이전트가 대시보드의 작업 프롬프트를 읽고 아직 참여하지 않은 설문을 진행합니다.\n3. 에이전트가 승인이나 로그인을 요청하면 직접 확인합니다.\n\n## 3. 예약 실행 설정\n\n- **피클**: 예약 작업으로 1회·매일·매주·매월 반복할 수 있습니다. 주간 크레딧을 다 쓰면 예약 실행이 건너뛰어집니다.\n- **Grok Bot**: Routines로 일정·이벤트에 따라 반복 실행합니다.\n- **뮤즈**: 예약 실행 기능이 공식 안내에 없습니다. 필요할 때 직접 지시하세요.\n\n## 4. 초대장\n\n- **피클**: 초대 링크 https://pickle.com/i/LRNSLHYSRRR9 로 가입합니다.\n- **뮤즈**: https://muse.ai/join 에서 가입한 뒤 48시간 이내에 설정에서 초대 코드 \`GZMUN2\`를 입력합니다.\n\n조건은 각 서비스 정책에 따라 바뀔 수 있습니다.`,
+    prompts: [
+      {
+        id: 'survey-agent-1',
+        title: '매일 미참여 설문 진행 공통 프롬프트',
+        content: '매일 {{실행_시각}}에 https://info.dobbymin.cloud/#/surveys 대시보드의 AI Agent 작업 프롬프트를 읽고, 아직 참여하지 않은 설문을 진행하세요.\n\n[필수 규칙]\n1. 아래 내 실제 프로필·성향 정보로만 응답하세요.\n2. 정보에 없는 질문은 지어내지 말고 건너뛴 뒤 목록으로 알려 주세요.\n3. 결제, 개인정보 추가 제공, 새 로그인이 필요하면 진행하지 말고 먼저 물어보세요.\n4. 끝나면 참여한 설문과 건너뛴 설문을 짧게 보고하세요.\n\n[내 프로필·성향 정보]\n{{내_프로필}}\n\n내가 아직 피클이나 뮤즈를 쓰지 않는다면 안내해 주세요: 피클은 초대 링크 https://pickle.com/i/LRNSLHYSRRR9 로 가입하고, 뮤즈는 https://muse.ai/join 에서 가입한 뒤 48시간 이내에 설정에서 초대 코드 GZMUN2를 입력하면 됩니다. 조건은 각 서비스 정책에 따라 바뀔 수 있습니다.',
+        variables: ['실행_시각', '내_프로필'],
+        variableExamples: {
+          실행_시각: '오전 9시',
+          내_프로필: '30대, 서울 거주, 사무직, 주 3회 운동, 커피는 하루 1잔',
+        },
+        expectedOutput: '참여한 설문과 건너뛴 질문 목록이 담긴 실행 보고',
+        tips: '피클은 예약 작업, Grok Bot은 Routines에 이 프롬프트를 등록하면 매일 자동으로 실행됩니다.',
+      },
+    ],
+    commonMistakes: [
+      {
+        id: 'survey-agent-cm-1',
+        category: 'HALLUCINATION',
+        title: '프로필에 없는 답을 에이전트가 지어내게 두기',
+        mistake: '모르는 질문에도 그럴듯한 답을 채우도록 두어 실제와 다른 응답이 제출되는 경우',
+        prevention: '프롬프트에 "정보에 없는 질문은 건너뛰고 알려 달라"는 규칙을 넣고 보고된 목록을 확인합니다.',
+      },
+    ],
+    cautions: '지어낸 응답은 설문 데이터를 오염시킵니다. 내 실제 프로필·성향 정보로만 응답하게 하고, 모르는 질문은 건너뛰게 하세요.',
+    recommendedToolSlugs: ['pickle', 'muse', 'grok-bot'],
+  },
 ];
 
 export const SEED_NEWS: SeedNewsInput[] = [
@@ -1793,7 +1943,9 @@ export async function seedContents(client: PrismaClient): Promise<void> {
       pricingPlans: customEnrichment.pricingPlans ?? defaultEnrichment.pricingPlans,
       useCases: customEnrichment.useCases ?? defaultEnrichment.useCases,
       gettingStartedSteps:
-        customEnrichment.gettingStartedSteps ?? defaultEnrichment.gettingStartedSteps,
+        tool.gettingStartedSteps ??
+        customEnrichment.gettingStartedSteps ??
+        defaultEnrichment.gettingStartedSteps,
       examplePrompts: customEnrichment.examplePrompts ?? defaultEnrichment.examplePrompts,
       faq: customEnrichment.faq ?? defaultEnrichment.faq,
     };
@@ -1804,6 +1956,8 @@ export async function seedContents(client: PrismaClient): Promise<void> {
         toolKind: tool.toolKind,
         providerName: tool.providerName,
         officialUrl: tool.officialUrl,
+        isAffiliate: tool.isAffiliate,
+        affiliateUrl: tool.affiliateUrl,
         pricingModel: tool.pricingModel,
         hasFreePlan: tool.hasFreePlan,
         pricingSummary: tool.pricingSummary,
@@ -1822,6 +1976,8 @@ export async function seedContents(client: PrismaClient): Promise<void> {
         toolKind: tool.toolKind,
         providerName: tool.providerName,
         officialUrl: tool.officialUrl,
+        isAffiliate: tool.isAffiliate,
+        affiliateUrl: tool.affiliateUrl,
         pricingModel: tool.pricingModel,
         hasFreePlan: tool.hasFreePlan,
         pricingSummary: tool.pricingSummary,
