@@ -1887,7 +1887,7 @@ description: Set up or audit analytics, tracking plans, GA4, GTM, UTMs.
     authorName: 'Stape',
     license: 'Apache-2.0',
     repositoryUrl: 'https://github.com/stape-io/google-analytics-mcp',
-    sourceFileUrl: 'https://mcp-google-analytics.stape.io/mcp',
+    sourceFileUrl: 'https://github.com/stape-io/google-analytics-mcp/blob/main/README.md',
     executionVerification: SkillExecutionVerification.VERIFIED,
     difficulty: DifficultyLevel.BEGINNER,
     pricingModel: PricingModel.FREE,
