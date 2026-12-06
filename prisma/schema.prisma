@@ -61,6 +61,7 @@ enum SourceType {
 enum CategoryGroup {
   WORK_DOMAIN
   AI_USE
+  ROLE
 }
 
 enum DifficultyLevel {

@@ -1,0 +1,1 @@
+ALTER TYPE "CategoryGroup" ADD VALUE IF NOT EXISTS 'ROLE';

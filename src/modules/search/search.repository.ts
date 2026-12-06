@@ -47,6 +47,14 @@ export class SearchRepository {
         )`
       : Prisma.empty;
 
+    const roleFilter = query.role
+      ? Prisma.sql`AND EXISTS (
+          SELECT 1 FROM content_categories cc
+          JOIN categories cat ON cat.id = cc.category_id
+          WHERE cc.content_id = c.id AND cat.slug = ${query.role}
+        )`
+      : Prisma.empty;
+
     const matchCondition = Prisma.sql`(
       c.search_vector @@ plainto_tsquery('simple', ${q})
       OR similarity(c.title, ${q}) > 0.1
@@ -80,6 +88,7 @@ export class SearchRepository {
           ${typeFilter}
           ${validFilter}
           ${domainFilter}
+          ${roleFilter}
           AND ${matchCondition}
         ORDER BY score DESC, c.published_at DESC NULLS LAST
         LIMIT ${limit}
@@ -93,6 +102,7 @@ export class SearchRepository {
           ${typeFilter}
           ${validFilter}
           ${domainFilter}
+          ${roleFilter}
           AND ${matchCondition}
       `,
     ]);

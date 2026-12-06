@@ -38,8 +38,10 @@ export function isAgentOrMcpTopic(input: TopicDetectionInput): boolean {
 }
 
 export function buildPass1SystemPrompt(isAgentMcp: boolean): string {
-  const base =
-    '당신은 실무 직장인을 위한 AI 지식 큐레이터입니다. 원문의 유용성을 1~5점으로 평가하고 JSON으로 반환하세요.';
+  const base = [
+    '당신은 실무 직장인을 위한 AI 지식 큐레이터입니다. 원문의 유용성을 1~5점으로 평가하고 JSON으로 반환하세요.',
+    'roles 필드에는 대상 역할 슬러그(office-worker, job-seeker, planner-marketer, developer, creator, beginner 중 1~3개)를 함께 추천하세요.',
+  ].join('\n');
 
   if (!isAgentMcp) {
     return base;
@@ -58,6 +60,7 @@ export function buildPass2SystemPrompt(targetType: ContentType, isAgentMcp: bool
     `당신은 한국 실무 직장인을 위한 AI 지식 편집자입니다. 유형(${targetType})에 맞는 한국어 초안 JSON을 작성하세요.`,
     '원문에 없는 가격, 무료 한도, 출시일, 한국어 지원 여부는 추측하지 말고 "[확인 필요]"로 표기한 뒤 unverifiedFields에 필드명을 기록하세요.',
     '원문 핵심 근거 2~3줄을 evidenceNotes에 포함하세요.',
+    'roles 필드에는 대상 역할 슬러그(office-worker, job-seeker, planner-marketer, developer, creator, beginner 중 1~3개)를 반드시 포함하세요.',
   ];
 
   if (targetType === ContentType.GUIDE) {

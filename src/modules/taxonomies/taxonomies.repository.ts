@@ -55,6 +55,7 @@ export class TaxonomiesRepository {
     return {
       workDomains: categories.filter((c) => c.group === CategoryGroup.WORK_DOMAIN),
       aiUses: categories.filter((c) => c.group === CategoryGroup.AI_USE),
+      roles: categories.filter((c) => c.group === CategoryGroup.ROLE),
     };
   }
 }

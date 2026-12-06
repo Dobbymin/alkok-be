@@ -1,10 +1,16 @@
 import type { PrismaClient } from '@prisma/client';
-import { AI_USE_CATEGORIES, TOPIC_TAGS, WORK_DOMAIN_CATEGORIES } from '../../../prisma/seed';
+import {
+  AI_USE_CATEGORIES,
+  ROLE_CATEGORIES,
+  TOPIC_TAGS,
+  WORK_DOMAIN_CATEGORIES,
+} from '../../../prisma/seed';
 import {
   CANONICAL_TAG_NAMES,
   SEED_GUIDES,
   SEED_NEWS,
   SEED_TOOLS,
+  deriveRoles,
   refreshSearchVector,
   toTagSlug,
 } from '../../../prisma/seeds/contents-seed';
@@ -26,6 +32,7 @@ describe('Seed static integrity', () => {
   const toolSlugs = new Set(SEED_TOOLS.map((t) => t.slug));
   const workDomainSlugs = new Set(WORK_DOMAIN_CATEGORIES.map((c) => c.slug));
   const aiUseSlugs = new Set(AI_USE_CATEGORIES.map((c) => c.slug));
+  const roleSlugs = new Set(ROLE_CATEGORIES.map((c) => c.slug));
 
   it('has non-empty globally unique slugs across all content types', () => {
     const seen = new Set<string>();
@@ -48,6 +55,30 @@ describe('Seed static integrity', () => {
         expect(aiUseSlugs.has(aiUse)).toBe(true);
       }
     }
+  });
+
+  it('derives at least one valid role for every item and covers all ROLE_CATEGORIES', () => {
+    const coveredRoles = new Set<string>();
+    for (const item of allItems) {
+      const roles = deriveRoles({
+        slug: item.slug,
+        title: item.title,
+        summary: item.summary,
+        domains: item.domains,
+        aiUses: item.aiUses,
+        tags: item.tags,
+        difficulty: 'difficulty' in item ? item.difficulty : undefined,
+        hasFreePlan: 'hasFreePlan' in item ? item.hasFreePlan : undefined,
+        compatibleAgents: 'compatibleAgents' in item ? item.compatibleAgents : undefined,
+        hasWebAlternative: 'webAlternative' in item ? Boolean(item.webAlternative) : undefined,
+      });
+      expect(roles.length).toBeGreaterThan(0);
+      for (const role of roles) {
+        expect(roleSlugs.has(role)).toBe(true);
+        coveredRoles.add(role);
+      }
+    }
+    expect(coveredRoles.size).toBe(roleSlugs.size);
   });
 
   it('has valid tool cross-references for guides and skills', () => {

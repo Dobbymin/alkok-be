@@ -19,6 +19,7 @@ export const ScreeningOutputSchema = z.object({
   ]),
   workDomains: z.array(z.string()).min(1).max(2),
   aiUses: z.array(z.string()).min(1).max(2),
+  roles: z.array(z.string()).default([]),
   suggestedTags: z.array(z.string()).min(1).max(5),
   skipReason: z.string().nullable().optional(),
 });
@@ -28,6 +29,7 @@ const BaseDraftSchema = z.object({
   summary: z.string().min(5),
   workDomains: z.array(z.string()).default([]),
   aiUses: z.array(z.string()).default([]),
+  roles: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   evidenceNotes: z.array(z.string()).min(1),
   unverifiedFields: z.array(z.string()).default([]),

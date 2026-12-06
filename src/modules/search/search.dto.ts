@@ -16,6 +16,10 @@ export class SearchQueryDto extends PaginationQueryDto {
   workDomain?: string;
 
   @IsOptional()
+  @IsString()
+  role?: string;
+
+  @IsOptional()
   @Transform(({ value }) => value === 'true' || value === true)
   @IsBoolean()
   validOnly?: boolean;
