@@ -1888,6 +1888,8 @@ async function syncCategoriesAndTags(
   }
 }
 
+const RETIRED_CONTENT_SLUGS = ['skill-git-pr-workflow', 'plugin-github-convention', 'plugin-dev-principles'];
+
 export async function seedContents(client: PrismaClient): Promise<void> {
   const categories = await client.category.findMany({
     select: { id: true, slug: true },
@@ -2317,4 +2319,10 @@ export async function seedContents(client: PrismaClient): Promise<void> {
   for (const contentId of seededContentIds) {
     await refreshSearchVector(client, contentId);
   }
+
+  // 시드 목록에서 빠진 항목은 upsert가 되살리지 않도록 soft delete한다 (deletedAt: null 행만 갱신해 멱등).
+  await client.content.updateMany({
+    where: { slug: { in: RETIRED_CONTENT_SLUGS }, deletedAt: null },
+    data: { deletedAt: now },
+  });
 }
