@@ -26,6 +26,7 @@ interface SeedToolInput {
   isFeatured?: boolean;
   domains: string[];
   aiUses: string[];
+  roles?: string[];
   tags: string[];
   toolKind: ToolKind;
   providerName: string;
@@ -51,6 +52,7 @@ interface SeedGuideInput {
   isFeatured?: boolean;
   domains: string[];
   aiUses: string[];
+  roles?: string[];
   tags: string[];
   difficulty: DifficultyLevel;
   estimatedMinutes: number;
@@ -94,6 +96,7 @@ interface SeedNewsInput {
   isFeatured?: boolean;
   domains: string[];
   aiUses: string[];
+  roles?: string[];
   tags: string[];
   keyPoints: string[];
   workImpact: string;
@@ -1847,6 +1850,101 @@ export const CANONICAL_TAG_NAMES: ReadonlyMap<string, string> = new Map([
   ['prd', 'PRD'],
 ]);
 
+export function deriveRoles(input: {
+  slug: string;
+  title: string;
+  summary: string;
+  domains: string[];
+  aiUses: string[];
+  tags: string[];
+  roles?: string[];
+  difficulty?: DifficultyLevel;
+  hasFreePlan?: boolean;
+  compatibleAgents?: string[];
+  hasWebAlternative?: boolean;
+}): string[] {
+  if (input.roles && input.roles.length > 0) {
+    return [...new Set(input.roles)];
+  }
+
+  const roles = new Set<string>();
+  const text = [input.slug, input.title, input.summary, ...input.tags].join(' ').toLowerCase();
+
+  if (
+    input.domains.some((d) =>
+      ['docs-reports', 'meetings-comms', 'data-sheets', 'research', 'planning-slides'].includes(d),
+    )
+  ) {
+    roles.add('office-worker');
+  }
+
+  if (
+    input.domains.includes('career') ||
+    /(취업|이직|면접|이력서|포트폴리오|자소서|코테|코딩테스트|채용|career|hiring|resume|interview)/.test(
+      text,
+    )
+  ) {
+    roles.add('job-seeker');
+  }
+
+  if (
+    input.domains.some((d) => ['planning-slides', 'research', 'data-sheets'].includes(d)) ||
+    /(기획|마케팅|마케터|seo|제안서|전략|경쟁사|시장조사|프레젠테이션|prd|marketing|analytics)/.test(
+      text,
+    )
+  ) {
+    roles.add('planner-marketer');
+  }
+
+  if (
+    (input.compatibleAgents &&
+      input.compatibleAgents.some((a) =>
+        /(claude code|codex|cursor|windsurf|cline|gemini cli|kiro)/i.test(a),
+      )) ||
+    input.aiUses.includes('automation-workflow') ||
+    /(개발|코드|mcp|github|api|프론트|백엔드|보안|아키텍처|리팩토링|테스트|harness|git)/.test(text)
+  ) {
+    roles.add('developer');
+  }
+
+  if (
+    input.domains.includes('content-design') ||
+    input.aiUses.some((u) => ['image-video', 'audio-meetings'].includes(u)) ||
+    /(블로그|콘텐츠|글쓰기|디자인|이미지|영상|카드뉴스|윤문|카피|창작|design|video|writing)/.test(
+      text,
+    )
+  ) {
+    roles.add('creator');
+  }
+
+  const beginnerToolSlugs = new Set([
+    'chatgpt',
+    'claude',
+    'gemini',
+    'perplexity',
+    'notebooklm',
+    'wrtn',
+    'clova-note',
+    'canva-magic-studio',
+    'gamma',
+    'deepl',
+  ]);
+  if (
+    input.difficulty === DifficultyLevel.BEGINNER ||
+    beginnerToolSlugs.has(input.slug) ||
+    input.hasFreePlan ||
+    input.hasWebAlternative
+  ) {
+    roles.add('beginner');
+  }
+
+  if (roles.size === 0) {
+    roles.add('office-worker');
+  }
+
+  return [...roles];
+}
+
 async function syncCategoriesAndTags(
   client: PrismaClient,
   contentId: string,
@@ -1999,7 +2097,20 @@ export async function seedContents(client: PrismaClient): Promise<void> {
       client,
       contentId,
       categoryMap,
-      [...tool.domains, ...tool.aiUses],
+      [
+        ...tool.domains,
+        ...tool.aiUses,
+        ...deriveRoles({
+          slug: tool.slug,
+          title: tool.title,
+          summary: tool.summary,
+          domains: tool.domains,
+          aiUses: tool.aiUses,
+          tags: tool.tags,
+          roles: tool.roles,
+          hasFreePlan: tool.hasFreePlan,
+        }),
+      ],
       tool.tags,
     );
     contentIdBySlug.set(tool.slug, contentId);
@@ -2085,7 +2196,20 @@ export async function seedContents(client: PrismaClient): Promise<void> {
       client,
       contentId,
       categoryMap,
-      [...guide.domains, ...guide.aiUses],
+      [
+        ...guide.domains,
+        ...guide.aiUses,
+        ...deriveRoles({
+          slug: guide.slug,
+          title: guide.title,
+          summary: guide.summary,
+          domains: guide.domains,
+          aiUses: guide.aiUses,
+          tags: guide.tags,
+          roles: guide.roles,
+          difficulty: guide.difficulty,
+        }),
+      ],
       guide.tags,
     );
 
@@ -2174,7 +2298,19 @@ export async function seedContents(client: PrismaClient): Promise<void> {
       client,
       contentId,
       categoryMap,
-      [...news.domains, ...news.aiUses],
+      [
+        ...news.domains,
+        ...news.aiUses,
+        ...deriveRoles({
+          slug: news.slug,
+          title: news.title,
+          summary: news.summary,
+          domains: news.domains,
+          aiUses: news.aiUses,
+          tags: news.tags,
+          roles: news.roles,
+        }),
+      ],
       news.tags,
     );
     seededContentIds.push(contentId);
@@ -2287,7 +2423,21 @@ export async function seedContents(client: PrismaClient): Promise<void> {
       client,
       contentId,
       categoryMap,
-      [...skill.domains, ...skill.aiUses],
+      [
+        ...skill.domains,
+        ...skill.aiUses,
+        ...deriveRoles({
+          slug: skill.slug,
+          title: skill.title,
+          summary: skill.summary,
+          domains: skill.domains,
+          aiUses: skill.aiUses,
+          tags: skill.tags,
+          difficulty: skill.difficulty,
+          compatibleAgents: skill.compatibleAgents,
+          hasWebAlternative: Boolean(skill.webAlternative),
+        }),
+      ],
       skill.tags,
     );
 

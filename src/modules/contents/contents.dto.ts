@@ -186,6 +186,10 @@ export class GuideListQueryDto extends PaginationQueryDto {
   aiUse?: string;
 
   @IsOptional()
+  @IsString()
+  role?: string;
+
+  @IsOptional()
   @IsEnum(DifficultyLevel)
   difficulty?: DifficultyLevel;
 
@@ -221,6 +225,10 @@ export class ToolListQueryDto extends PaginationQueryDto {
   aiUse?: string;
 
   @IsOptional()
+  @IsString()
+  role?: string;
+
+  @IsOptional()
   @Transform(({ value }) => value === 'true' || value === true)
   @IsBoolean()
   validOnly?: boolean;
@@ -234,6 +242,10 @@ export class NewsListQueryDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
   tag?: string;
+
+  @IsOptional()
+  @IsString()
+  role?: string;
 }
 
 export class CompareToolsQueryDto {
@@ -492,6 +504,10 @@ export class SkillListQueryDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
   aiUse?: string;
+
+  @IsOptional()
+  @IsString()
+  role?: string;
 
   @IsOptional()
   @Transform(({ value }) => value === 'true' || value === true)

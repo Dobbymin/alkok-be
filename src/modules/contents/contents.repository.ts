@@ -103,7 +103,7 @@ export class ContentsRepository {
   async listGuides(query: GuideListQueryDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 18;
-    const categorySlugs = [query.workDomain, query.aiUse].filter(Boolean) as string[];
+    const categorySlugs = [query.workDomain, query.aiUse, query.role].filter(Boolean) as string[];
 
     const where: Prisma.ContentWhereInput = {
       ...PUBLIC_WHERE_BASE,
@@ -189,7 +189,7 @@ export class ContentsRepository {
   async listTools(query: ToolListQueryDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 20;
-    const categorySlugs = [query.workDomain, query.aiUse].filter(Boolean) as string[];
+    const categorySlugs = [query.workDomain, query.aiUse, query.role].filter(Boolean) as string[];
 
     const where: Prisma.ContentWhereInput = {
       ...PUBLIC_WHERE_BASE,
@@ -267,7 +267,7 @@ export class ContentsRepository {
   async listSkills(query: SkillListQueryDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 20;
-    const categorySlugs = [query.workDomain, query.aiUse].filter(Boolean) as string[];
+    const categorySlugs = [query.workDomain, query.aiUse, query.role].filter(Boolean) as string[];
 
     const where: Prisma.ContentWhereInput = {
       ...PUBLIC_WHERE_BASE,
@@ -360,6 +360,7 @@ export class ContentsRepository {
       ...PUBLIC_WHERE_BASE,
       type: ContentType.NEWS,
       ...(query.tag ? { tags: { some: { tag: { slug: query.tag.toLowerCase() } } } } : {}),
+      ...(query.role ? { categories: { some: { category: { slug: query.role } } } } : {}),
     };
 
     const [items, total] = await this.prisma.$transaction([

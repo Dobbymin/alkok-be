@@ -92,6 +92,7 @@ export class AiDraftService implements OnModuleInit {
     let targetType: ContentType = ContentType.NEWS;
     let initialDomains: string[] = [];
     let initialUses: string[] = [];
+    let initialRoles: string[] = [];
     let initialTags: string[] = [];
 
     if (!isManual) {
@@ -131,6 +132,7 @@ export class AiDraftService implements OnModuleInit {
       targetType = screenRes.recommendedType;
       initialDomains = screenRes.workDomains;
       initialUses = screenRes.aiUses;
+      initialRoles = screenRes.roles ?? [];
       initialTags = screenRes.suggestedTags;
     }
 
@@ -172,8 +174,10 @@ export class AiDraftService implements OnModuleInit {
       ...new Set([
         ...initialDomains,
         ...initialUses,
+        ...initialRoles,
         ...(draft.workDomains ?? []),
         ...(draft.aiUses ?? []),
+        ...(draft.roles ?? []),
       ]),
     ];
     const tagSlugs = [

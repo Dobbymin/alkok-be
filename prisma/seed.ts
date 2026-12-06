@@ -107,6 +107,15 @@ export const AI_USE_CATEGORIES = [
   { slug: 'automation-workflow', name: '업무 자동화·도구 조합', sortOrder: 5 },
 ];
 
+export const ROLE_CATEGORIES = [
+  { slug: 'office-worker', name: '직장인·실무자', sortOrder: 1 },
+  { slug: 'job-seeker', name: '취준생·이직러', sortOrder: 2 },
+  { slug: 'planner-marketer', name: '기획·마케터', sortOrder: 3 },
+  { slug: 'developer', name: '개발자', sortOrder: 4 },
+  { slug: 'creator', name: '콘텐츠 제작자', sortOrder: 5 },
+  { slug: 'beginner', name: 'AI 입문자', sortOrder: 6 },
+];
+
 export async function runSeed(client: PrismaClient = prisma): Promise<void> {
   for (const item of WORK_DOMAIN_CATEGORIES) {
     await client.category.upsert({
@@ -140,6 +149,26 @@ export async function runSeed(client: PrismaClient = prisma): Promise<void> {
       create: {
         id: uuidv7(),
         group: CategoryGroup.AI_USE,
+        slug: item.slug,
+        name: item.name,
+        sortOrder: item.sortOrder,
+        isActive: true,
+      },
+    });
+  }
+
+  for (const item of ROLE_CATEGORIES) {
+    await client.category.upsert({
+      where: { slug: item.slug },
+      update: {
+        group: CategoryGroup.ROLE,
+        name: item.name,
+        sortOrder: item.sortOrder,
+        isActive: true,
+      },
+      create: {
+        id: uuidv7(),
+        group: CategoryGroup.ROLE,
         slug: item.slug,
         name: item.name,
         sortOrder: item.sortOrder,
