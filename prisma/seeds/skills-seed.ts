@@ -8,6 +8,7 @@ import {
 
 import { EXTRA_SEED_SKILLS } from './skills-catalog-expansion-seed';
 import { CAREER_SEED_SKILLS } from './skills-career-seed';
+import { LEGAL_SEED_SKILLS } from './skills-legal-seed';
 
 export interface SeedSkillInput {
   slug: string;
@@ -1215,6 +1216,7 @@ export const SEED_SKILLS: SeedSkillInput[] = [
   ...BASE_SEED_SKILLS,
   ...EXTRA_SEED_SKILLS,
   ...CAREER_SEED_SKILLS,
+  ...LEGAL_SEED_SKILLS,
 ];
 
 export interface ToolEnrichmentInput {

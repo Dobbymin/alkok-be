@@ -764,7 +764,7 @@ export const SEED_GUIDES: SeedGuideInput[] = [
     summary: '수십 페이지 분량의 제안요청서(RFP)나 계약서 PDF에서 일정·위약금·책임 조항을 빠르게 추출하는 방법입니다.',
     sourceUrl: 'https://notebooklm.google.com',
     sourceName: '알콕 에디터',
-    domains: ['docs-reports'],
+    domains: ['docs-reports', 'legal'],
     aiUses: ['writing-summary', 'search-analysis'],
     tags: ['RFP분석', '계약서검토', 'PDF요약'],
     difficulty: DifficultyLevel.PRACTICAL,
@@ -1872,7 +1872,7 @@ export function deriveRoles(input: {
 
   if (
     input.domains.some((d) =>
-      ['docs-reports', 'meetings-comms', 'data-sheets', 'research', 'planning-slides'].includes(d),
+      ['docs-reports', 'meetings-comms', 'data-sheets', 'research', 'planning-slides', 'legal'].includes(d),
     )
   ) {
     roles.add('office-worker');

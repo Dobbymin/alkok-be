@@ -667,7 +667,7 @@ license: MIT
     sourceUrl: 'https://github.com/NomaDamas/k-skill',
     sourceName: 'NomaDamas/k-skill',
     isFeatured: false,
-    domains: ['docs-reports', 'research'],
+    domains: ['legal', 'docs-reports', 'research'],
     aiUses: ['search-analysis', 'writing-summary'],
     tags: ['에이전트-스킬-mcp', 'k-skill', '법령검색', '판례'],
     skillKind: SkillKind.SKILL,

@@ -97,6 +97,7 @@ export const WORK_DOMAIN_CATEGORIES = [
   { slug: 'planning-slides', name: '기획·프레젠테이션', sortOrder: 5 },
   { slug: 'content-design', name: '콘텐츠·디자인', sortOrder: 6 },
   { slug: 'career', name: '취업·이직', sortOrder: 7 },
+  { slug: 'legal', name: '법률·계약', sortOrder: 8 },
 ];
 
 export const AI_USE_CATEGORIES = [
