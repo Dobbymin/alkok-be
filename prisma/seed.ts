@@ -115,6 +115,7 @@ export const ROLE_CATEGORIES = [
   { slug: 'developer', name: '개발자', sortOrder: 4 },
   { slug: 'creator', name: '콘텐츠 제작자', sortOrder: 5 },
   { slug: 'beginner', name: 'AI 입문자', sortOrder: 6 },
+  { slug: 'legal-compliance', name: '법무·계약', sortOrder: 7 },
 ];
 
 export async function runSeed(client: PrismaClient = prisma): Promise<void> {

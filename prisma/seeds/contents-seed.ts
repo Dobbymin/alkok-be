@@ -1888,6 +1888,15 @@ export function deriveRoles(input: {
   }
 
   if (
+    input.domains.includes('legal') ||
+    /(법령|판례|법률|법무|계약서|약관|개인정보처리방침|자치법규|행정규칙|컴플라이언스|legal|privacy-terms)/.test(
+      text,
+    )
+  ) {
+    roles.add('legal-compliance');
+  }
+
+  if (
     input.domains.some((d) => ['planning-slides', 'research', 'data-sheets'].includes(d)) ||
     /(기획|마케팅|마케터|seo|제안서|전략|경쟁사|시장조사|프레젠테이션|prd|marketing|analytics)/.test(
       text,
